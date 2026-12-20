@@ -71,3 +71,6 @@ jobs:
           ./target/release/le-innovate-runtime verify-catalog \
             --catalog ../.agents/skills/le-innovate/references/agent-catalog.json \
             --source ../.agents/skills/le-innovate/references/100_inventive_minds.md
+          ./target/release/le-innovate-runtime simd-info
+          ./target/release/le-innovate-runtime bench-simd --dim 1536 --iters 5000
+          ./target/release/le-innovate-runtime jev-status --brief "Battery thermal safety standard"

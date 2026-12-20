@@ -16,7 +16,7 @@
 [![CI](https://github.com/strontiumg/le-innovate/actions/workflows/ci.yml/badge.svg)](https://github.com/strontiumg/le-innovate/actions/workflows/ci.yml)
 [![Roles](https://img.shields.io/badge/Roles-100%20Immutable-6366f1.svg)](.agents/skills/le-innovate/references/agent-catalog.json)
 [![Benchmarks](https://img.shields.io/badge/Benchmarks-30%20Frozen%20Cases-06b6d4.svg)](benchmarks/cases)
-[![Rust Core](https://img.shields.io/badge/Rust%20Core-Zero%20Deps%20(1.88%2B)-f59e0b.svg)](runtime)
+[![Rust Core](https://img.shields.io/badge/Rust%20Core-Zero%20Deps%20(1.89%2B)-f59e0b.svg)](runtime)
 [![Python](https://img.shields.io/badge/Python-3.9%2B%20Stdlib-3b82f6.svg)](.agents/skills/le-innovate/scripts)
 
 [Install](#-install-in-your-ai-agent-or-ide) · [How It Works](#-architecture) · [100 Roles](#-the-100-analytical-archetypes) · [Status](#-capability-matrix) · [Docs](#-documentation)
@@ -127,10 +127,11 @@ Honest status of every layer — working today vs. interface ready vs. roadmap:
 | **Report Scaffolding & Math Gate** | **Live** | Enforces 100/100 IDs, Stage I headings, and scorecard arithmetic |
 | **Python Test Suite** | **Live** | 23 stdlib `unittest` checks (Python 3.9+) |
 | **Benchmark Suite (30 Cases)** | **Schema-Verified** | 30/30 frozen cases valid; live LLM scores remain `NOT YET MEASURED` |
-| **Phase 1 Rust Runtime (`runtime/`)** | **Live (Offline Stub)** | Zero external crates, FIPS 180-4 SHA-256, DAG waves, retries, cancellation, budget caps, JSONL audit, atomic state, 8 integration tests |
-| **Jev Decision Adapter** | **Interface Ready** | Targets TypeSafe AI System One (`choice`, `score`, `noul`); defaults to `PENDING_INTEGRATION` + deterministic fallback |
+| **Rust Core (`runtime/`)** | **Live (Offline Stub)** | Zero external crates, Rust 1.89+, FIPS 180-4 SHA-256, Kahn DAG waves, retries, cancellation, budget caps, JSONL audit, atomic state, 10 integration tests |
+| **SIMD / AVX-512F / AVX2 / NEON** | **Live (Local Kernel)** | Runtime-dispatched vector scoring (`runtime/src/simd.rs`); **3.87×** speedup on Apple M4 Pro NEON (`dim=1536`, `50k` iters); x86-64 AVX-512F/AVX2 compiled & dispatched at runtime (never accelerates remote LLMs) |
+| **Jev Decision Layer** | **Contract + Fallback Ready** | Typed `choice`/`score`/`noul` + validation + deterministic gate in **both** Python (`scripts/jev_adapter.py`, HTTPS client) and Rust (`runtime/src/jev.rs`); live API untested without `TYPESAFE_API_KEY` |
 | **Live Multi-Model Workers** | **Host-Dependent** | Activated only when credentials are configured |
-| **Phases 2–7 Extensions** | **Planned** | Research connectors, SQLite ledger, live adapters, dashboard, profiled SIMD/NEON local kernels |
+| **Phases 2–7 Extensions** | **Planned** | Research connectors, SQLite ledger, Rust TLS client for live Jev, regression dashboard |
 
 ---
 
@@ -168,7 +169,7 @@ python3 -m unittest discover -s .agents/skills/le-innovate/tests -v
 </details>
 
 <details>
-<summary><strong>Phase 1 Rust Runtime (Rust 1.88+, Zero External Crates)</strong></summary>
+<summary><strong>Rust Runtime, Jev Status & SIMD / AVX-512 Commands (Rust 1.89+, Zero External Crates)</strong></summary>
 
 ```bash
 cd runtime
@@ -176,6 +177,13 @@ cargo fmt --check
 cargo clippy --all-targets -- -D warnings
 cargo test
 cargo build --release
+
+# Check active SIMD backend (AVX-512F / AVX2 / NEON / Scalar) and benchmark parity
+./target/release/le-innovate-runtime simd-info
+./target/release/le-innovate-runtime bench-simd --dim 1536 --iters 50000
+
+# Inspect Jev decision-layer contract & deterministic routing fallback
+./target/release/le-innovate-runtime jev-status --brief "Battery thermal runaway safety standard"
 
 # Verify immutable 100-role catalog via pure-Rust FIPS 180-4 SHA-256
 ./target/release/le-innovate-runtime verify-catalog \

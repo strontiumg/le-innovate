@@ -11,11 +11,12 @@
    - Stdlib-only Python tooling (`build_catalog.py`, `validate_catalog.py`, `init_report.py`, `validate_reports.py`, `jev_adapter.py`, `benchmark_runner.py`)
    - Manual and autonomous Markdown report templates enforcing 100/100 role accounting and weighted scorecard arithmetic
    - 6 seed benchmark cases + scoring rubric + unexecuted baseline template
-2. **Implemented Today — Phase 1 Core Rust Runtime (`runtime/`):**
-   - Zero-dependency safe Rust (`edition = "2021"`, `rust-version = "1.88"`, zero `unsafe`, zero external crates)
-   - Modules: `error.rs`, `json.rs` (strict RFC 8259 parser with nesting cap), `catalog.rs` (pure-Rust FIPS 180-4 SHA-256 verification + immutable `agent-001`..`agent-100` loader), `provider.rs` (`ModelProvider` trait + `SimulatedProvider`), `audit.rs` (append-only JSONL log + atomic temp-file/sync/rename persistence), `scheduler.rs` (Kahn DAG waves, bounded `std::thread::scope` concurrency, bounded retries, cancellation, budget caps, 100/100 completion validator), and CLI binary `le-innovate-runtime`
+2. **Implemented Today — Core Rust Runtime (`runtime/`):**
+   - Zero-dependency safe Rust (`edition = "2021"`, `rust-version = "1.89"`, zero external crates)
+   - Modules: `error.rs`, `json.rs` (strict RFC 8259 parser with nesting cap), `catalog.rs` (pure-Rust FIPS 180-4 SHA-256 verification + immutable `agent-001`..`agent-100` loader), `provider.rs` (`ModelProvider` trait + `SimulatedProvider`), `jev.rs` (typed `choice`/`score`/`noul` decision contract, validation, secret redaction, deterministic routing/gate fallback), `simd.rs` (runtime-dispatched `AVX-512F` / `AVX2` on x86-64, `NEON` on ARM64, portable scalar fallback with `// SAFETY:` invariants and parity tests), `audit.rs` (append-only JSONL log + atomic temp-file/sync/rename persistence), `scheduler.rs` (Kahn DAG waves, bounded `std::thread::scope` concurrency, bounded retries, cancellation, budget caps, 100/100 completion validator), and CLI binary `le-innovate-runtime` (`verify-catalog`, `simulate`, `check-run`, `jev-status`, `simd-info`, `bench-simd`)
+   - Note: `AVX-512F` / `AVX2` / `NEON` accelerate **local vector scoring only** (e.g., **3.87×** speedup on Apple M4 Pro NEON, `dim=1536`, `50k` iters); remote LLM latency and reasoning quality are unaffected.
 3. **Planned Standalone Extensions (Phases 2–7, Not Yet Implemented):**
-   - Persistent SQLite evidence ledger, live research connectors, live multi-model provider adapters, live Jev Rust adapter, independent verifier runners, regression dashboard, and profiled optional native acceleration.
+   - Persistent SQLite evidence ledger, live research connectors, live multi-model provider adapters, TLS-enabled Rust Jev HTTPS client (live calls currently use Python `scripts/jev_adapter.py` when `TYPESAFE_API_KEY` is configured), independent verifier runners, and regression dashboard.
 
 ## Logical Architecture
 

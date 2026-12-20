@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "le-innovate"
-version = "2.1.0"
+version = "2.2.0"
 description = "Open-source MIT-licensed 100-role evidence-driven innovation and research skill for AI agents and IDEs"
 readme = "README.md"
 license = { file = "LICENSE" }

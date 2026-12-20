@@ -1,6 +1,6 @@
 //! Integration tests for le-innovate Phase 1 core Rust runtime.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::fs;
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
@@ -9,9 +9,13 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 use le_innovate_runtime::json::parse_json;
 use le_innovate_runtime::{
-    execute_catalog_run, inspect_persisted_run, sha256_hex, validate_completion, ExecutionMethod,
-    ModelProvider, ProviderRequest, ProviderResponse, RoleCatalog, RoleOutcome, RoleStatus,
-    RunConfig, RuntimeError, SimulatedProvider, TaskGraph, TaskNode, EXPECTED_ROLE_COUNT,
+    active_backend, benchmark_dot_product, cosine_similarity_f32, cosine_similarity_scalar,
+    deterministic_route_brief, dot_product_f32, dot_product_scalar, evaluate_deterministic_gate,
+    execute_catalog_run, inspect_persisted_run, sha256_hex, validate_completion,
+    validate_jev_answers, weighted_scorecard_batch, ExecutionMethod, JevAnswer, JevClient,
+    JevQuestion, JevStatus, ModelProvider, PendingJevClient, ProviderRequest, ProviderResponse,
+    RoleCatalog, RoleOutcome, RoleStatus, RunConfig, RuntimeError, SimulatedProvider, TaskGraph,
+    TaskNode, TypeSafeJevConfig, EXPECTED_ROLE_COUNT,
 };
 
 fn repo_root() -> PathBuf {
@@ -340,4 +344,153 @@ fn validator_flags_renamed_and_duplicate_roles() {
     assert!(!report.is_complete);
     assert_eq!(report.duplicate_role_ids, vec!["agent-002"]);
     assert_eq!(report.mismatched_role_names.len(), 1);
+}
+
+#[test]
+fn simd_matches_scalar_across_tail_lengths_and_scorecard() {
+    let _backend = active_backend();
+    for dim in [1usize, 3, 4, 7, 8, 15, 16, 17, 33, 255, 1023, 1536] {
+        let a: Vec<f32> = (0..dim).map(|i| ((i as f32) * 0.17).sin()).collect();
+        let b: Vec<f32> = (0..dim).map(|i| ((i as f32) * 0.23).cos()).collect();
+        let scalar = dot_product_scalar(&a, &b).expect("scalar dot");
+        let simd = dot_product_f32(&a, &b).expect("simd dot");
+        let tol = 1e-4_f32 * (1.0 + scalar.abs());
+        assert!(
+            (scalar - simd).abs() <= tol,
+            "dim={dim}: scalar={scalar}, simd={simd}, tol={tol}"
+        );
+
+        let cos_s = cosine_similarity_scalar(&a, &b).expect("cos scalar");
+        let cos_v = cosine_similarity_f32(&a, &b).expect("cos simd");
+        assert!(
+            (cos_s - cos_v).abs() <= 1e-4,
+            "dim={dim}: cos_s={cos_s}, cos_v={cos_v}"
+        );
+    }
+
+    assert!(dot_product_f32(&[1.0, 2.0], &[1.0]).is_err());
+    assert_eq!(
+        cosine_similarity_f32(&[0.0, 0.0], &[1.0, 2.0]).expect("zero"),
+        0.0
+    );
+
+    // Exact Stage I 6-dimension weighted scorecard parity check:
+    // weights = [0.25, 0.30, 0.15, 0.15, 0.10, 0.05]
+    let weights = [0.25_f32, 0.30, 0.15, 0.15, 0.10, 0.05];
+    let scores = [
+        4.0_f32, 3.5, 4.0, 4.5, 3.0, 3.0, // expected 3.775
+        5.0, 5.0, 5.0, 5.0, 5.0, 5.0, // expected 5.000
+    ];
+    let totals = weighted_scorecard_batch(&scores, &weights, 2).expect("batch");
+    assert!((totals[0] - 3.775).abs() < 1e-4);
+    assert!((totals[1] - 5.000).abs() < 1e-4);
+
+    let bench = benchmark_dot_product(257, 200).expect("bench");
+    assert!(bench.max_abs_diff < 1e-3);
+}
+
+#[test]
+fn jev_contract_offline_fallback_validation_and_redaction() {
+    let mut criteria = BTreeMap::new();
+    criteria.insert(
+        "systems".to_string(),
+        "Distributed infrastructure".to_string(),
+    );
+    criteria.insert("hardware".to_string(), "Physical safety".to_string());
+
+    let mut questions = BTreeMap::new();
+    questions.insert(
+        "lane".to_string(),
+        JevQuestion::Choice {
+            instructions: "Select domain lane".to_string(),
+            criteria,
+        },
+    );
+    questions.insert(
+        "priority".to_string(),
+        JevQuestion::Score {
+            instructions: "Rate urgency".to_string(),
+            criteria: vec!["Low".into(), "Med".into(), "High".into()],
+        },
+    );
+    questions.insert(
+        "needs_spec".to_string(),
+        JevQuestion::Noul {
+            instructions: "Requires primary standard?".to_string(),
+        },
+    );
+
+    let pending = PendingJevClient.judge("cache failover", &questions);
+    assert_eq!(pending.status, JevStatus::PendingIntegration);
+    assert_eq!(pending.source, "deterministic_fallback");
+    assert!(pending.answers.is_empty());
+
+    let mut valid_answers = BTreeMap::new();
+    valid_answers.insert(
+        "lane".to_string(),
+        JevAnswer::Choice {
+            choice: "systems".to_string(),
+            confidence: Some(0.91),
+        },
+    );
+    valid_answers.insert(
+        "priority".to_string(),
+        JevAnswer::Score {
+            score: 1.5,
+            confidence: Some(0.84),
+        },
+    );
+    valid_answers.insert(
+        "needs_spec".to_string(),
+        JevAnswer::Noul { probability: 0.72 },
+    );
+    assert!(validate_jev_answers(&valid_answers, &questions).is_empty());
+
+    let mut bad_answers = BTreeMap::new();
+    bad_answers.insert(
+        "lane".to_string(),
+        JevAnswer::Choice {
+            choice: "invalid".to_string(),
+            confidence: Some(1.4),
+        },
+    );
+    bad_answers.insert(
+        "priority".to_string(),
+        JevAnswer::Score {
+            score: 9.0,
+            confidence: None,
+        },
+    );
+    bad_answers.insert(
+        "needs_spec".to_string(),
+        JevAnswer::Noul { probability: -0.1 },
+    );
+    assert_eq!(validate_jev_answers(&bad_answers, &questions).len(), 4);
+
+    let cfg = TypeSafeJevConfig::new(
+        "dummy-secret-token-value".to_string(),
+        "https://api.typesafe.ai/v1/systemone".to_string(),
+        "jev-latest".to_string(),
+    )
+    .expect("valid cfg");
+    let dbg = format!("{cfg:?}");
+    assert!(!dbg.contains("dummy-secret-token-value"));
+    assert!(dbg.contains("[REDACTED]"));
+    assert!(TypeSafeJevConfig::new(
+        "dummy".to_string(),
+        "http://insecure.example.com".to_string(),
+        "jev-latest".to_string(),
+    )
+    .is_err());
+
+    let gate_ok = evaluate_deterministic_gate(100, 0, 5.0);
+    assert!(gate_ok.allow_final_synthesis);
+    let gate_block = evaluate_deterministic_gate(98, 2, -1.0);
+    assert!(!gate_block.allow_final_synthesis);
+    assert_eq!(gate_block.reasons.len(), 3);
+
+    let triage = deterministic_route_brief("Battery thermal safety under nail penetration");
+    assert_eq!(triage.lane, "hardware_and_physical_safety");
+    assert!(triage.requires_primary_standards);
+    assert_eq!(triage.source, "deterministic_fallback");
 }

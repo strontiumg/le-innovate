@@ -1,14 +1,15 @@
-//! CLI entry point for le-innovate Phase 1 core Rust orchestration runtime.
+//! CLI entry point for le-innovate core Rust orchestration, Jev contract, and SIMD runtime.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::env;
 use std::path::PathBuf;
 use std::process::ExitCode;
 use std::sync::atomic::AtomicBool;
 
 use le_innovate_runtime::{
-    execute_catalog_run, inspect_persisted_run, RoleCatalog, RunConfig, RuntimeError,
-    SimulatedProvider,
+    active_backend, benchmark_dot_product, deterministic_route_brief, evaluate_deterministic_gate,
+    execute_catalog_run, inspect_persisted_run, JevClient, JevQuestion, PendingJevClient,
+    RoleCatalog, RunConfig, RuntimeError, SimulatedProvider, TypeSafeJevConfig,
 };
 
 fn usage() -> &'static str {
@@ -17,7 +18,10 @@ fn usage() -> &'static str {
   le-innovate-runtime simulate --catalog <path> --source <path> --brief <text> --out-dir <dir> \\
       [--run-id <id>] [--max-concurrency <N>] [--max-retries <N>] \\
       [--fail-roles <id1,id2>] [--transient-fails <id1:count,id2:count>]
-  le-innovate-runtime check-run --run-dir <dir>"
+  le-innovate-runtime check-run --run-dir <dir>
+  le-innovate-runtime jev-status [--brief <text>]
+  le-innovate-runtime simd-info
+  le-innovate-runtime bench-simd [--dim <N>] [--iters <M>]"
 }
 
 fn next_arg(args: &[String], idx: &mut usize, flag: &str) -> Result<String, RuntimeError> {
@@ -211,6 +215,93 @@ fn run_cli(args: &[String]) -> Result<ExitCode, RuntimeError> {
             } else {
                 Ok(ExitCode::from(1))
             }
+        }
+        "jev-status" => {
+            let mut brief = "Evaluate distributed cache failover".to_string();
+            let mut i = 1;
+            while i < args.len() {
+                match args[i].as_str() {
+                    "--brief" => brief = next_arg(args, &mut i, "--brief")?,
+                    other => {
+                        return Err(RuntimeError::InvalidConfig(format!(
+                            "unknown flag '{other}'"
+                        )));
+                    }
+                }
+                i += 1;
+            }
+            let cfg = TypeSafeJevConfig::from_env()?;
+            let mut questions = BTreeMap::new();
+            questions.insert(
+                "primary_source_needed".to_string(),
+                JevQuestion::Noul {
+                    instructions: "Does this problem require primary standards or specs?"
+                        .to_string(),
+                },
+            );
+            let client = PendingJevClient;
+            let resp = client.judge(&brief, &questions);
+            let triage = deterministic_route_brief(&brief);
+            let gate = evaluate_deterministic_gate(100, 0, 1.0);
+            println!(
+                "jev_env_key_present={} rust_client_status={} source={} fallback_lane={} primary_standards_required={} gate_allow_example={}",
+                cfg.is_some(),
+                resp.status.as_str(),
+                resp.source,
+                triage.lane,
+                triage.requires_primary_standards,
+                gate.allow_final_synthesis
+            );
+            Ok(ExitCode::SUCCESS)
+        }
+        "simd-info" => {
+            let backend = active_backend();
+            println!(
+                "target_arch={} active_simd_backend={} note=local_vector_scoring_only_not_llm_latency",
+                std::env::consts::ARCH,
+                backend.as_str()
+            );
+            Ok(ExitCode::SUCCESS)
+        }
+        "bench-simd" => {
+            let mut dim = 1536usize;
+            let mut iters = 5000usize;
+            let mut i = 1;
+            while i < args.len() {
+                match args[i].as_str() {
+                    "--dim" => {
+                        let raw = next_arg(args, &mut i, "--dim")?;
+                        dim = raw.parse::<usize>().map_err(|_| {
+                            RuntimeError::InvalidConfig(format!("invalid --dim '{raw}'"))
+                        })?;
+                    }
+                    "--iters" => {
+                        let raw = next_arg(args, &mut i, "--iters")?;
+                        iters = raw.parse::<usize>().map_err(|_| {
+                            RuntimeError::InvalidConfig(format!("invalid --iters '{raw}'"))
+                        })?;
+                    }
+                    other => {
+                        return Err(RuntimeError::InvalidConfig(format!(
+                            "unknown flag '{other}'"
+                        )));
+                    }
+                }
+                i += 1;
+            }
+            let res = benchmark_dot_product(dim, iters)?;
+            println!(
+                "arch={} backend={} dim={} iters={} scalar_ms={:.3} simd_ms={:.3} speedup={:.2}x max_abs_diff={:.2e}",
+                std::env::consts::ARCH,
+                res.backend.as_str(),
+                res.dim,
+                res.iterations,
+                res.scalar_ms,
+                res.simd_ms,
+                res.speedup,
+                res.max_abs_diff
+            );
+            Ok(ExitCode::SUCCESS)
         }
         "--help" | "-h" | "help" => {
             println!("{}", usage());

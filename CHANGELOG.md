@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.2.0 — 2026-12-20
+
+### Added
+- **Multi-architecture SIMD kernel (`runtime/src/simd.rs`):** Added runtime-dispatched `f32` dot product, cosine similarity, and Stage I weighted scorecard batching supporting **x86-64 `AVX-512F`**, **x86-64 `AVX2`**, **ARM64 `NEON`**, and portable scalar fallback with explicit `// SAFETY:` invariants and scalar-vs-SIMD parity tests across tail lengths `1..1536`. Measured **3.87×** speedup on Apple M4 Pro NEON (`dim=1536`, `50k` iterations; `scalar_ms=56.154`, `simd_ms=14.519`, `max_abs_diff=2.86e-5`), archived in `benchmarks/history/simd-m4-pro-v2.2.0.json`. Note: SIMD accelerates local numeric scoring only — never remote LLM latency.
+- **Rust Jev decision-layer contract (`runtime/src/jev.rs`):** Added typed `choice`/`score`/`noul` primitives, `JevClient` trait, `PendingJevClient` safe offline default, `TypeSafeJevConfig` with `Debug` API-key redaction and HTTPS-only check, answer validation, deterministic workflow gate, and transparent fallback routing. Live HTTPS transport remains in Python `scripts/jev_adapter.py` pending an approved Rust TLS crate.
+- **New CLI commands & CI checks:** Added `jev-status`, `simd-info`, and `bench-simd` to `le-innovate-runtime` and wired them into `.github/workflows/ci.yml` on both `ubuntu-latest` (x86-64) and `macos-latest` (ARM64). Bumped Rust MSRV to `1.89` for stabilized `std::arch::x86_64` AVX-512F intrinsics.
+- Updated `assets/architecture-diagram.svg`, `README.md`, `docs/ARCHITECTURE.md`, and `pyproject.toml`.
+
 ## 2.1.0 — 2026-12-20
 
 ### Added

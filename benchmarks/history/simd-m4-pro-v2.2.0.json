@@ -1,0 +1,20 @@
+{
+  "schema_version": "2.0.0",
+  "record_type": "LOCAL_SIMD_MICROBENCHMARK",
+  "system_version": "le-innovate-v2.2.0",
+  "recorded_date": "2026-12-20",
+  "host_platform": "darwin-arm64",
+  "host_cpu": "Apple M4 Pro",
+  "rust_toolchain": "rustc 1.100.1",
+  "scope_note": "Local f32 dot-product kernel only (vector scoring / similarity). Remote LLM latency and reasoning quality are NOT improved by SIMD or AVX-512.",
+  "measured": {
+    "active_backend": "aarch64-neon",
+    "dim": 1536,
+    "iterations": 50000,
+    "scalar_ms": 56.154,
+    "simd_ms": 14.519,
+    "speedup": 3.87,
+    "max_abs_diff": 2.86e-5
+  },
+  "x86_64_avx512f_avx2_status": "IMPLEMENTED_RUNTIME_DISPATCHED_HARDWARE_EXECUTION_DEPENDS_ON_CPU_FLAGS"
+}
