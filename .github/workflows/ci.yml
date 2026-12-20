@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  python-validation:
+    name: Python Checks (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify catalog reproducibility & integrity
+        run: |
+          python3 .agents/skills/le-innovate/scripts/build_catalog.py --check
+          python3 .agents/skills/le-innovate/scripts/validate_catalog.py
+      - name: Validate example role output & report template
+        run: |
+          python3 .agents/skills/le-innovate/scripts/validate_reports.py --role-output examples/sample-role-output.json
+          python3 .agents/skills/le-innovate/scripts/validate_reports.py --report examples/sample-manual-report.md --allow-pending
+      - name: Validate 30 benchmark cases
+        run: python3 .agents/skills/le-innovate/scripts/benchmark_runner.py --validate-only
+      - name: Run Python stdlib unit tests
+        run: python3 -m unittest discover -s .agents/skills/le-innovate/tests -v
+      - name: Smoke-test POSIX installer in temp target
+        run: |
+          TMP_DIR="$(mktemp -d)"
+          trap 'rm -rf "$TMP_DIR"' EXIT
+          ./install.sh --target "$TMP_DIR/skills/le-innovate"
+          test -f "$TMP_DIR/skills/le-innovate/SKILL.md"
+          test -f "$TMP_DIR/skills/le-innovate/references/agent-catalog.json"
+
+  rust-runtime:
+    name: Rust Runtime (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    defaults:
+      run:
+        working-directory: runtime
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust stable with rustfmt & clippy
+        run: |
+          rustup toolchain install stable --component rustfmt --component clippy
+          rustup default stable
+      - name: Check formatting
+        run: cargo fmt --check
+      - name: Run clippy
+        run: cargo clippy --all-targets -- -D warnings
+      - name: Run integration tests
+        run: cargo test
+      - name: Build release binary and run smoke checks
+        run: |
+          cargo build --release
+          ./target/release/le-innovate-runtime verify-catalog \
+            --catalog ../.agents/skills/le-innovate/references/agent-catalog.json \
+            --source ../.agents/skills/le-innovate/references/100_inventive_minds.md

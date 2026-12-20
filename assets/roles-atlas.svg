@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 270" width="1120" height="270" role="img" aria-label="100 Analytical Archetypes Atlas">
+  <defs>
+    <style>
+      .f { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .h { fill: #f1f5f9; font-size: 16px; font-weight: 700; }
+      .sub-h { fill: #94a3b8; font-size: 11.5px; }
+      .rng { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; }
+      .grp { fill: #f8fafc; font-size: 13.5px; font-weight: 650; }
+      .names { fill: #94a3b8; font-size: 11.5px; }
+    </style>
+  </defs>
+  <rect width="1120" height="270" rx="18" fill="#0b0f19" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="36" y="38" class="f h">The 100 Immutable Analytical Archetypes</text>
+  <text x="36" y="58" class="f sub-h">Preserved verbatim from 100_inventive_minds.md · SHA-256 verified · Inspired by documented work, never claiming to reproduce historical minds</text>
+
+  <!-- Q1 -->
+  <rect x="36" y="78" width="250" height="162" rx="12" fill="#131c2e" stroke="#334155"/>
+  <rect x="36" y="78" width="250" height="4" rx="2" fill="#6366f1"/>
+  <text x="54" y="106" class="m rng" fill="#818cf8">AGENT-001 .. AGENT-025</text>
+  <text x="54" y="128" class="f grp">Foundational Thinkers</text>
+  <text x="54" y="145" class="f grp">&amp; Early Breakthroughs</text>
+  <text x="54" y="176" class="f names">Nikola Tesla · Leonardo da Vinci</text>
+  <text x="54" y="195" class="f names">Archimedes · Isaac Newton</text>
+  <text x="54" y="214" class="f names">Alan Turing · Claude Shannon</text>
+
+  <!-- Q2 -->
+  <rect x="302" y="78" width="250" height="162" rx="12" fill="#131c2e" stroke="#334155"/>
+  <rect x="302" y="78" width="250" height="4" rx="2" fill="#06b6d4"/>
+  <text x="320" y="106" class="m rng" fill="#22d3ee">AGENT-026 .. AGENT-050</text>
+  <text x="320" y="128" class="f grp">Mechanical, Electrical &amp;</text>
+  <text x="320" y="145" class="f grp">Industrial Engineering</text>
+  <text x="320" y="176" class="f names">Ismail al-Jazari · Grace Hopper</text>
+  <text x="320" y="195" class="f names">John von Neumann · Linus Torvalds</text>
+  <text x="320" y="214" class="f names">Margaret Hamilton · Radia Perlman</text>
+
+  <!-- Q3 -->
+  <rect x="568" y="78" width="250" height="162" rx="12" fill="#131c2e" stroke="#334155"/>
+  <rect x="568" y="78" width="250" height="4" rx="2" fill="#10b981"/>
+  <text x="586" y="106" class="m rng" fill="#34d399">AGENT-051 .. AGENT-075</text>
+  <text x="586" y="128" class="f grp">Mathematics, Physics,</text>
+  <text x="586" y="145" class="f grp">Computing &amp; Foundations</text>
+  <text x="586" y="176" class="f names">Richard Feynman · Ada Lovelace</text>
+  <text x="586" y="195" class="f names">Leonhard Euler · Emmy Noether</text>
+  <text x="586" y="214" class="f names">Katherine Johnson · Chien-Shiung Wu</text>
+
+  <!-- Q4 -->
+  <rect x="834" y="78" width="250" height="162" rx="12" fill="#131c2e" stroke="#334155"/>
+  <rect x="834" y="78" width="250" height="4" rx="2" fill="#f59e0b"/>
+  <text x="852" y="106" class="m rng" fill="#fbbf24">AGENT-076 .. AGENT-100</text>
+  <text x="852" y="128" class="f grp">Modern Computing,</text>
+  <text x="852" y="145" class="f grp">Medicine &amp; Materials</text>
+  <text x="852" y="176" class="f names">Geoffrey Hinton · Fei-Fei Li</text>
+  <text x="852" y="195" class="f names">Katalin Karikó · Jennifer Doudna</text>
+  <text x="852" y="214" class="f names">Tu Youyou · Stephanie Kwolek</text>
+</svg>

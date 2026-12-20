@@ -1,62 +1,91 @@
+<div align="center">
+
+<img src="assets/hero-photo.jpg" alt="le-innovate — 100 analytical lenses converging through a precision optical prism into one verified beam" width="100%" />
+
+<br />
+
+<img src="assets/le-innovate-icon.svg" alt="le-innovate emblem" width="76" height="76" />
+
 # le-innovate
 
-**Evidence-driven 100-role innovation and research skill for Google Antigravity.**
+**Evidence-driven 100-role innovation & research skill for AI agents and AI IDEs.**
 
-`le-innovate` structures complex problem-solving around **100 immutable analytical archetypes** (`agent-001` through `agent-100`) derived verbatim from `100_inventive_minds.md`, paired with exhaustive primary-source research, optional multi-model and Jev decision gates, adversarial review, independent verification, a separate Final Synthesizer stage, and a non-fabricated benchmark framework.
+*Better decisions backed by primary sources, adversarial review, independent verification, and zero fabricated metrics — never more text.*
 
-> **Quality objective:** Better decisions supported by evidence, logic, and verification — never more text.
+[![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](LICENSE)
+[![CI](https://github.com/strontiumg/le-innovate/actions/workflows/ci.yml/badge.svg)](https://github.com/strontiumg/le-innovate/actions/workflows/ci.yml)
+[![Roles](https://img.shields.io/badge/Roles-100%20Immutable-6366f1.svg)](.agents/skills/le-innovate/references/agent-catalog.json)
+[![Benchmarks](https://img.shields.io/badge/Benchmarks-30%20Frozen%20Cases-06b6d4.svg)](benchmarks/cases)
+[![Rust Core](https://img.shields.io/badge/Rust%20Core-Zero%20Deps%20(1.88%2B)-f59e0b.svg)](runtime)
+[![Python](https://img.shields.io/badge/Python-3.9%2B%20Stdlib-3b82f6.svg)](.agents/skills/le-innovate/scripts)
 
----
+[Install](#-install-in-your-ai-agent-or-ide) · [How It Works](#-architecture) · [100 Roles](#-the-100-analytical-archetypes) · [Status](#-capability-matrix) · [Docs](#-documentation)
 
-## What Works Now vs. Pending vs. Roadmap
-
-| Area | Status | Notes |
-|---|---|---|
-| Antigravity skill (`.agents/skills/le-innovate/SKILL.md`) | **Working** | Valid YAML frontmatter, progressive-disclosure references |
-| 100-role catalog preservation (`agent-001`..`agent-100`) | **Working** | Derived strictly verbatim from recovered `100_inventive_minds.md` (SHA-256 verified); see recovery note below |
-| JSON Schemas (`agent-catalog`, `role-output`, `benchmark-case`) | **Working** | Draft 2020-12 schemas + stdlib-only validator |
-| Report scaffolding & validation (`init_report.py`, `validate_reports.py`) | **Working** | Enforces 100/100 role IDs, exact names, manual controls, autonomous Stage I sections, and weighted scorecard arithmetic |
-| Automated test suite (`unittest`, zero third-party deps) | **Working** | Python 3.9+ stdlib |
-| Benchmark harness & 30 frozen cases | **Working (cases validated)** | 30/30 cases pass schema checks; structural baseline recorded; all 14 live LLM quality scores remain **`NOT YET MEASURED`** |
-| Phase 1 Core Rust runtime (`runtime/`) | **Working (offline/simulated)** | Zero external crates, FIPS 180-4 SHA-256 verification, DAG waves, bounded concurrency/retries, cancellation, budget caps, JSONL audit log, atomic checkpoints, 100/100 validator |
-| Jev structured decision adapter (`jev_adapter.py`) | **Interface ready / Pending live key** | Targets TypeSafe AI System One API (`choice`, `score`, `noul`); defaults to `PENDING_INTEGRATION` + deterministic fallback |
-| Multi-model provider execution | **Host-dependent / Planned** | Uses distinct providers only when configured; single-model disclosed explicitly otherwise |
-| Research connectors, SQLite ledger & optional SIMD/NEON kernels | **Roadmap (Phases 2–7)** | Specified in `docs/ARCHITECTURE.md` and `docs/IMPLEMENTATION_ROADMAP.md`, not yet built |
-
-### Catalog Recovery Note
-
-During workspace recovery, `100_inventive_minds.md` was found intact (SHA-256 `9c5bbf7c6e1df211994d51273120eeb2912624e05496df3bc8c284708de994a4`), containing all 100 numbered figures verbatim. No pre-existing `agent-catalog.json` or earlier `le-innovate` skill files were found on disk. `agent-catalog.json` is therefore reproducibly generated from `100_inventive_minds.md` by `scripts/build_catalog.py`: IDs, names, section groups, line numbers, and `documented_source_basis` are preserved verbatim, while `analytical_lens` and `signature_question` are mechanically derived from each entry's verbatim basis without adding historical facts.
+</div>
 
 ---
 
-## Architecture Overview
+## Why le-innovate?
 
-```text
-User Problem
-  -> Stage A: Problem Contract
-  -> Stage B: Problem Decomposition
-  -> Stage C: 100 Independent Role First Passes (agent-001..agent-100)
-  -> Stage D: Exhaustive Research (primary sources first)
-  -> Stage E: Multi-Model Review (if configured)
-  -> Stage F: Jev Structured Decision Gates (if configured; else deterministic fallback)
-  -> Stage G: Adversarial Review (separate critic)
-  -> Stage H: Independent Verification
-  -> Stage I: Final Synthesizer (AUTONOMOUS mode, separate stage)
-  -> Benchmark & Validation Check
-  -> Verified le-innovate.md
+Most AI brainstorming collapses into one agreeable answer with weak sourcing. **`le-innovate`** enforces disciplined, auditable engineering reasoning:
+
+| Pillar | What It Enforces |
+| :--- | :--- |
+| **100 Isolated Roles** | `agent-001` through `agent-100` run against the exact same frozen brief with zero cross-contamination on the first pass. |
+| **Evidence First** | Primary sources, specs, papers, standards, datasets, patents, and direct checks precede commentary. |
+| **Separate Critique & Verification** | Critics, verifiers, Jev decision gates, and the Stage I Final Synthesizer stay strictly outside the 100 roles. |
+| **Radical Honesty** | Simulated runs are labelled `SIMULATED_SEQUENTIAL`, missing API keys stay `PENDING_INTEGRATION`, and unexecuted metrics remain `NOT YET MEASURED`. |
+| **Zero-Dependency Tooling** | Python 3.9+ stdlib validation scripts and a zero-crate Rust Phase 1 orchestration runtime (`runtime/`). |
+
+---
+
+## 🚀 Install in Your AI Agent or IDE
+
+Clone once, then run [`install.sh`](install.sh) to copy `.agents/skills/le-innovate/` into your preferred host:
+
+```bash
+git clone https://github.com/strontiumg/le-innovate.git
+cd le-innovate
 ```
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the future Rust orchestration runtime, optional Apple Silicon ARM64/NEON and x86-64 AVX-512/AVX2 strategy (profile first; SIMD never accelerates remote LLM reasoning), and adapter contracts.
+| Host / AI IDE | Command | Destination |
+| :--- | :--- | :--- |
+| **Google Antigravity** (global) | `./install.sh --host antigravity-global` | `~/.gemini/config/skills/le-innovate` |
+| **Google Antigravity** (workspace) | `./install.sh --host antigravity --dest /path/to/project` | `<project>/.agents/skills/le-innovate` |
+| **Claude Code** | `./install.sh --host claude-code --dest /path/to/project` | `<project>/.claude/skills/le-innovate` |
+| **OpenAI Codex CLI** | `./install.sh --host codex --dest /path/to/project` | `<project>/.codex/skills/le-innovate` |
+| **Cursor** | `./install.sh --host cursor --dest /path/to/project` | `<project>/.cursor/skills/le-innovate` |
+| **Generic `.agents/skills/` host** | `./install.sh --host agents --dest /path/to/project` | `<project>/.agents/skills/le-innovate` |
+| **Any custom path / IDE** | `./install.sh --target /your/skills/le-innovate` | Custom directory |
+
+> **Compatibility note:** Google Antigravity discovers `.agents/skills/*/SKILL.md` natively. For IDEs or chat hosts without native `SKILL.md` discovery (e.g., Windsurf, Copilot Chat, web chats), attach or reference `SKILL.md` and `references/orchestration-protocol.md` directly in your workspace instructions.
+
+### Invoke Inside Your Agent
+
+- **Manual mode (default):** *"Use `le-innovate` in MANUAL mode to analyze `<problem>`. Show all 100 role findings with review controls."*
+- **Autonomous mode:** *"Use `le-innovate` in AUTONOMOUS mode to analyze `<problem>`, complete research, adversarial review, verification, and the separate Stage I Final Synthesizer scorecard."*
 
 ---
 
-## Operating Modes
+## 🏗 Architecture
 
-- **MANUAL (default):** Displays all 100 role findings with per-role `Accept` / `Reject` / `Review` / `Request further research` controls so you steer shortlisting and follow-up research.
-- **AUTONOMOUS:** Displays all 100 role findings, executes research, review, and verification stages, and then runs the separate **Stage I — Final Synthesizer** using this weighted 0–5 scorecard:
+<p align="center">
+  <img src="assets/architecture-diagram.svg" alt="le-innovate v2 system architecture diagram showing live, interface-ready, and planned layers" width="100%" />
+</p>
+
+### Execution Pipeline
+
+<p align="center">
+  <img src="assets/workflow-pipeline.svg" alt="le-innovate Stages A through I execution pipeline" width="100%" />
+</p>
+
+### Operating Modes & Weighted Scorecard
+
+- **`MANUAL` (default):** Displays all 100 role findings with per-role `Accept` / `Reject` / `Review` / `Request further research` controls.
+- **`AUTONOMOUS`:** Displays all 100 role findings, finishes research/critique/verification, and executes the separate **Stage I — Final Synthesizer** using this `0–5` weighted scorecard (proposals are **never** ranked by role vote counts or prestige):
 
 | Dimension | Weight |
-|---|---:|
+| :--- | ---: |
 | Problem fit | 25% |
 | Evidence and reasoning | 30% |
 | Feasibility | 15% |
@@ -64,76 +93,82 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the future Rust orchestrati
 | Risk and reversibility | 10% |
 | Novelty and useful differentiation | 5% |
 
-Proposals are **never** ranked by role vote counts or historical prestige.
+---
+
+## 🧠 The 100 Analytical Archetypes
+
+<p align="center">
+  <img src="assets/roles-atlas.svg" alt="Atlas of the 100 immutable analytical archetypes grouped into 4 clusters of 25" width="100%" />
+</p>
+
+<details>
+<summary><strong>Catalog Recovery & Provenance Details (SHA-256)</strong></summary>
+
+<br />
+
+- Canonical source preserved verbatim at [`.agents/skills/le-innovate/references/100_inventive_minds.md`](.agents/skills/le-innovate/references/100_inventive_minds.md)
+- SHA-256: `9c5bbf7c6e1df211994d51273120eeb2912624e05496df3bc8c284708de994a4`
+- No pre-existing `agent-catalog.json` existed during workspace recovery. `scripts/build_catalog.py` deterministically derives [`agent-catalog.json`](.agents/skills/le-innovate/references/agent-catalog.json) with verbatim IDs (`agent-001`..`agent-100`), names, groups, line numbers, and `documented_source_basis`. `analytical_lens` and `signature_question` are mechanically derived from each verbatim basis without adding historical facts.
+- Profiles are evidence-grounded analytical archetypes inspired by documented work — they do not claim to reproduce historical minds.
+
+</details>
 
 ---
 
-## Installation in Google Antigravity
+## 📊 Capability Matrix
 
-### Option 1 — Open this repository directly
+Honest status of every layer — working today vs. interface ready vs. roadmap:
 
-Antigravity automatically discovers workspace skills under `.agents/skills/*/SKILL.md`. Open this repository folder in Antigravity and invoke `le-innovate`.
-
-### Option 2 — Install into another workspace
-
-Copy or symlink `.agents/skills/le-innovate/` into your target project's `.agents/skills/` directory:
-
-```bash
-mkdir -p /path/to/your-project/.agents/skills
-cp -R .agents/skills/le-innovate /path/to/your-project/.agents/skills/le-innovate
-```
-
-### Option 3 — Install globally (all workspaces on this machine)
-
-```bash
-mkdir -p ~/.gemini/config/skills
-cp -R .agents/skills/le-innovate ~/.gemini/config/skills/le-innovate
-```
+| Layer | Status | Details |
+| :--- | :--- | :--- |
+| **Antigravity Skill (`SKILL.md`)** | **Live** | Valid YAML frontmatter + progressive-disclosure references |
+| **100-Role Immutable Catalog** | **Live** | `agent-001`–`agent-100`, SHA-256 verified |
+| **JSON Schemas (Draft 2020-12)** | **Live** | `agent-catalog`, `role-output`, `benchmark-case` + stdlib validator |
+| **Report Scaffolding & Math Gate** | **Live** | Enforces 100/100 IDs, Stage I headings, and scorecard arithmetic |
+| **Python Test Suite** | **Live** | 23 stdlib `unittest` checks (Python 3.9+) |
+| **Benchmark Suite (30 Cases)** | **Schema-Verified** | 30/30 frozen cases valid; live LLM scores remain `NOT YET MEASURED` |
+| **Phase 1 Rust Runtime (`runtime/`)** | **Live (Offline Stub)** | Zero external crates, FIPS 180-4 SHA-256, DAG waves, retries, cancellation, budget caps, JSONL audit, atomic state, 8 integration tests |
+| **Jev Decision Adapter** | **Interface Ready** | Targets TypeSafe AI System One (`choice`, `score`, `noul`); defaults to `PENDING_INTEGRATION` + deterministic fallback |
+| **Live Multi-Model Workers** | **Host-Dependent** | Activated only when credentials are configured |
+| **Phases 2–7 Extensions** | **Planned** | Research connectors, SQLite ledger, live adapters, dashboard, profiled SIMD/NEON local kernels |
 
 ---
 
-## Usage Examples
+## ⚡ Quick Verification & CLI Commands
 
-Validate the 100-role catalog and SHA-256 checksum:
+<details>
+<summary><strong>Python Validation & Tests (Zero Dependencies)</strong></summary>
 
 ```bash
+# Verify reproducible 100-role catalog and SHA-256
+python3 .agents/skills/le-innovate/scripts/build_catalog.py --check
 python3 .agents/skills/le-innovate/scripts/validate_catalog.py
-```
 
-Initialize a MANUAL or AUTONOMOUS report containing all 100 role sections:
-
-```bash
+# Initialize a report with all 100 role sections
 python3 .agents/skills/le-innovate/scripts/init_report.py \
   --mode MANUAL \
   --title "Design zero-downtime cache failover" \
   --execution-method SIMULATED_SEQUENTIAL \
   --output run-outputs/le-innovate.md
-```
 
-Validate a draft report (`--allow-pending` permits unfilled placeholders) or a finalized report (strict):
-
-```bash
+# Validate report and role output JSON
 python3 .agents/skills/le-innovate/scripts/validate_reports.py \
   --report run-outputs/le-innovate.md --allow-pending
-
 python3 .agents/skills/le-innovate/scripts/validate_reports.py \
   --role-output examples/sample-role-output.json
-```
 
-Validate benchmark cases and inspect unexecuted metric output:
-
-```bash
+# Validate all 30 benchmark cases & inspect unexecuted metrics
 python3 .agents/skills/le-innovate/scripts/benchmark_runner.py --validate-only
 python3 .agents/skills/le-innovate/scripts/benchmark_runner.py
-```
 
-Run the automated Python test suite (no external dependencies required):
-
-```bash
+# Run unit tests
 python3 -m unittest discover -s .agents/skills/le-innovate/tests -v
 ```
 
-Build, test, and run the Phase 1 zero-dependency Rust runtime (`runtime/`, Rust 1.88+):
+</details>
+
+<details>
+<summary><strong>Phase 1 Rust Runtime (Rust 1.88+, Zero External Crates)</strong></summary>
 
 ```bash
 cd runtime
@@ -142,10 +177,12 @@ cargo clippy --all-targets -- -D warnings
 cargo test
 cargo build --release
 
+# Verify immutable 100-role catalog via pure-Rust FIPS 180-4 SHA-256
 ./target/release/le-innovate-runtime verify-catalog \
   --catalog ../.agents/skills/le-innovate/references/agent-catalog.json \
   --source ../.agents/skills/le-innovate/references/100_inventive_minds.md
 
+# Run deterministic 100-role wave simulation with audit log & atomic checkpoints
 ./target/release/le-innovate-runtime simulate \
   --catalog ../.agents/skills/le-innovate/references/agent-catalog.json \
   --source ../.agents/skills/le-innovate/references/100_inventive_minds.md \
@@ -155,34 +192,57 @@ cargo build --release
   --max-retries 2
 ```
 
+</details>
+
+<details>
+<summary><strong>Optional Environment Variables (`.env.example`)</strong></summary>
+
+All core tooling works **100% offline**. Copy `.env.example` to `.env` (gitignored — never commit secrets) only if configuring external services:
+
+- `TYPESAFE_API_KEY` — Optional key for TypeSafe AI Jev (`POST https://api.typesafe.ai/v1/systemone`). Unset keeps `PendingJevAdapter` and deterministic gate fallbacks active.
+- `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY` — Placeholders for planned/external multi-model adapters.
+
+</details>
+
 ---
 
-## Configuration (Optional Integrations)
+## Visual Brand Kit
 
-All core scripts work offline with **Python 3.9+ standard library only**.
+<p align="center">
+  <img src="assets/hero-banner.svg" alt="le-innovate precision vector hero banner featuring 100 converging optical rays" width="100%" />
+</p>
 
-Copy `.env.example` to `.env` (never commit `.env`) only if configuring optional external APIs:
-
-- `TYPESAFE_API_KEY`: Optional key for TypeSafe AI Jev (`POST https://api.typesafe.ai/v1/systemone`). Without it (or without `enable_live=True`), `scripts/jev_adapter.py` uses `PendingJevAdapter` and deterministic gate checks.
-- `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`: Placeholders for planned/external multi-model adapters.
+All visuals live under [`assets/`](assets): `hero-photo.jpg`, `hero-banner.svg`, `le-innovate-icon.svg`, `architecture-diagram.svg`, `workflow-pipeline.svg`, and `roles-atlas.svg`.
 
 ---
 
 ## Current Limitations
 
-- No pre-existing `agent-catalog.json` was available, so `analytical_lens` and `signature_question` are derived strictly from the verbatim sentences in `100_inventive_minds.md`.
-- `TypeSafeJevClient` has **not** been executed against the live TypeSafe API in this environment.
-- Live multi-model adapters, SQLite evidence ledger, research connectors, and optional SIMD/NEON kernels (Phases 2–7) are designed in documentation, not yet implemented.
-- All 30 frozen benchmark cases validate structurally, but no end-to-end LLM run scores have been recorded yet (`NOT YET MEASURED`). The Phase 1 Rust runtime `SimulatedProvider` only validates orchestration mechanics, retries, cancellation, budget enforcement, persistence, and 100/100 completion accounting.
-- Single-model Antigravity sessions running sequentially must label role findings `SIMULATED_SEQUENTIAL`, not independent multi-agent dispatches.
+- `analytical_lens` and `signature_question` fields are mechanically derived from verbatim entries in `100_inventive_minds.md` (no original hand-authored `agent-catalog.json` existed).
+- `TypeSafeJevClient` has **not** been tested against the live TypeSafe API in this repo.
+- Live LLM benchmark quality scores across the 30 frozen cases remain **`NOT YET MEASURED`**.
+- The Phase 1 Rust runtime `SimulatedProvider` verifies orchestration mechanics, retries, cancellation, budget caps, persistence, and 100/100 accounting — not live model quality.
+- Single-model sessions running sequentially must label findings `SIMULATED_SEQUENTIAL`.
 
 ---
 
-## Documentation
+## 📚 Documentation
 
-- [Architecture](docs/ARCHITECTURE.md)
-- [Implementation Roadmap](docs/IMPLEMENTATION_ROADMAP.md)
-- [Benchmarking Guide](docs/BENCHMARKING.md)
-- [Security & Reliability Policy](docs/SECURITY.md)
-- [Contributing](CONTRIBUTING.md)
-- [Changelog](CHANGELOG.md)
+| Document | Description |
+| :--- | :--- |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Two-layer architecture, data flow, and Apple Silicon / x86-64 performance rules |
+| [docs/IMPLEMENTATION_ROADMAP.md](docs/IMPLEMENTATION_ROADMAP.md) | Phase 0–7 exit gates and next milestones |
+| [docs/BENCHMARKING.md](docs/BENCHMARKING.md) | 30-case suite, rubric, and non-fabricated baseline protocol |
+| [docs/SECURITY.md](docs/SECURITY.md) | Secret handling, untrusted input policy, and reliability boundaries |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Ground rules and PR verification checklist |
+| [CHANGELOG.md](CHANGELOG.md) | Release history |
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE) — free to use, modify, distribute, and install in your own AI agents, IDEs, and workflows.
+
+<div align="center">
+  <sub>Built with zero-dependency craft · Verified by CI · Open for all</sub>
+</div>

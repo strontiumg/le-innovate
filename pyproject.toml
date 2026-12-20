@@ -4,11 +4,17 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "le-innovate"
-version = "2.0.0"
-description = "Evidence-driven 100-role innovation and research skill for Google Antigravity"
+version = "2.1.0"
+description = "Open-source MIT-licensed 100-role evidence-driven innovation and research skill for AI agents and IDEs"
 readme = "README.md"
+license = { file = "LICENSE" }
 requires-python = ">=3.9"
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/strontiumg/le-innovate"
+Repository = "https://github.com/strontiumg/le-innovate"
+Issues = "https://github.com/strontiumg/le-innovate/issues"
 
 [project.optional-dependencies]
 dev = [
