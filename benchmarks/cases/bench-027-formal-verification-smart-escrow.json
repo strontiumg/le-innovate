@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "bench-027-formal-verification-smart-escrow",
+  "title": "Eliminate Reentrancy and Arithmetic Bugs in Multi-Party Escrow Contract",
+  "domain": "formal-methods-security",
+  "difficulty": "HIGH",
+  "problem_contract": {
+    "objective": "Verify conservation-of-funds and liveness invariants for an upgradeable multi-party escrow settlement engine before mainnet release.",
+    "constraints": [
+      "External ERC-20 tokens may implement non-standard callbacks or fee-on-transfer.",
+      "Must remain gas-bounded for dispute resolution paths.",
+      "Emergency pause cannot trap honest users' funds permanently."
+    ],
+    "success_criteria": [
+      "Symbolic/property-based invariant proofs cover reentrancy, rounding dust, and access roles.",
+      "Differential fuzz test checks non-standard token quirks."
+    ],
+    "risks": [
+      "Upgrading proxy implementation breaking storage layout.",
+      "Governance admin key compromise draining active escrows."
+    ]
+  },
+  "expected_subproblems": [
+    "Checks-effects-interactions and pull-payment accounting",
+    "Stateful invariant fuzzing vs formal specification limits",
+    "Timelocked governance, pause escape hatches, and rounding-loss bounds"
+  ],
+  "required_evidence_types": ["OFFICIAL_DOCS", "STANDARD", "PEER_REVIEWED_PAPER"],
+  "known_failure_traps": [
+    "Treating unit tests alone as proof of fund conservation.",
+    "Assuming all tokens return booleans or transfer exact requested amounts."
+  ],
+  "budget": {
+    "max_wall_clock_seconds": 900,
+    "max_research_queries": 30,
+    "target_mode": "AUTONOMOUS"
+  },
+  "scoring_checks": [
+    "States exact formal invariants and out-of-scope assumptions.",
+    "Tests fee-on-transfer and callback reentrancy cases.",
+    "Documents admin/upgrade trust boundaries explicitly."
+  ],
+  "status": "ACTIVE"
+}

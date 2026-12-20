@@ -1,0 +1,18 @@
+[package]
+name = "le-innovate-runtime"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+description = "Phase 1 zero-dependency core Rust orchestration runtime for le-innovate v2"
+license = "MIT"
+publish = false
+
+[lib]
+name = "le_innovate_runtime"
+path = "src/lib.rs"
+
+[[bin]]
+name = "le-innovate-runtime"
+path = "src/main.rs"
+
+[dependencies]

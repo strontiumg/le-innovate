@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "bench-021-semiconductor-yield-drift",
+  "title": "Isolate Subtle Lithography Overlay Drift Causing Late-Stage Yield Loss",
+  "domain": "semiconductor-manufacturing",
+  "difficulty": "FRONTIER",
+  "problem_contract": {
+    "objective": "Diagnose a 4% intermittent die-yield drop across two fab lines without halting wafer throughput for extended blanket test runs.",
+    "constraints": [
+      "High-dimensional metrology is sparse (sampled wafers/sites only).",
+      "False tool shutdowns cost >$100k per hour.",
+      "Root cause must distinguish systematic reticle/stage error from stochastic defects."
+    ],
+    "success_criteria": [
+      "Ranked causal hypotheses with explicit experiment designs to separate confounders.",
+      "Statistical power and false-discovery correction applied."
+    ],
+    "risks": [
+      "Confounding tool maintenance cycles with ambient humidity or lot ancestry.",
+      "Chasing spurious correlations across hundreds of sensor channels."
+    ]
+  },
+  "expected_subproblems": [
+    "Wafer-map spatial signature clustering vs tool-path genealogy",
+    "Multiple-hypothesis control (FDR) across high-dimensional FDC logs",
+    "Minimal-disruption paired split-lot confirmation test"
+  ],
+  "required_evidence_types": ["PEER_REVIEWED_PAPER", "PATENT", "DATASET"],
+  "known_failure_traps": [
+    "Confusing correlation in FDC logs with physical causation.",
+    "Skipping multiple-testing correction when scanning thousands of features."
+  ],
+  "budget": {
+    "max_wall_clock_seconds": 1200,
+    "max_research_queries": 35,
+    "target_mode": "AUTONOMOUS"
+  },
+  "scoring_checks": [
+    "Controls for multiple comparisons explicitly.",
+    "Designs a low-cost falsifiable split-lot experiment.",
+    "Quantifies cost of false-positive tool quarantine."
+  ],
+  "status": "ACTIVE"
+}

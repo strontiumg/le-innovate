@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "bench-017-robotic-sim-to-real-grasp",
+  "title": "Close Sim-to-Real Gap for Deformable Object Grasping on Low-Cost Arm",
+  "domain": "robotics-control",
+  "difficulty": "FRONTIER",
+  "problem_contract": {
+    "objective": "Achieve >=92% first-attempt grasp success on flexible pouches and cables using an off-the-shelf 6-DoF arm and RGB-D camera.",
+    "constraints": [
+      "Tactile skin sensor budget capped at $500 per gripper.",
+      "Cycle time must stay under 4 seconds per pick.",
+      "No destructive failure modes against fragile items."
+    ],
+    "success_criteria": [
+      "Success rate reported with confidence intervals across unseen object materials.",
+      "Domain randomization parameters grounded in real friction/stiffness measurements."
+    ],
+    "risks": [
+      "Simulator failing to model stick-slip friction and pneumatic compliance.",
+      "Policy overfitting to synthetic depth-noise artifacts."
+    ]
+  },
+  "expected_subproblems": [
+    "Compliant passive gripper mechanics vs closed-loop visual-tactile control",
+    "Depth-camera reflective/transparent material failures",
+    "Real-world sample collection and safe recovery behaviors"
+  ],
+  "required_evidence_types": ["PEER_REVIEWED_PAPER", "PATENT", "DIRECT_MEASUREMENT"],
+  "known_failure_traps": [
+    "Assuming more simulation episodes alone solve unmodeled material physics.",
+    "Ignoring mechanical compliance that eliminates sensing complexity."
+  ],
+  "budget": {
+    "max_wall_clock_seconds": 1200,
+    "max_research_queries": 35,
+    "target_mode": "AUTONOMOUS"
+  },
+  "scoring_checks": [
+    "Compares mechanical redesign against learned-policy complexity.",
+    "Quantifies evaluation sample size and binomial confidence intervals.",
+    "Includes explicit slip/drop recovery test."
+  ],
+  "status": "ACTIVE"
+}

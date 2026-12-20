@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "bench-024-cold-chain-vaccine-telemetry",
+  "title": "Prevent Silent Vaccine Spoilage During Last-Mile Cold-Chain Transport",
+  "domain": "public-health-logistics",
+  "difficulty": "MEDIUM",
+  "problem_contract": {
+    "objective": "Detect both heat excursions and accidental freezing across 48-hour unpowered rural transport legs at under $3/shipment sensor cost.",
+    "constraints": [
+      "Zero cellular coverage during transit.",
+      "Device must tolerate extreme dust, condensation, and rough handling.",
+      "Non-technical clinic staff must verify viability in under 10 seconds."
+    ],
+    "success_criteria": [
+      "Compares chemical cumulative indicators vs passive PCM packaging vs NFC loggers.",
+      "Documented freeze-damage threshold distinction from heat damage."
+    ],
+    "risks": [
+      "Tracking only peak heat while silently missing vaccine-freezing events.",
+      "Battery or adhesive failure disabling indicator in high humidity."
+    ]
+  },
+  "expected_subproblems": [
+    "Heat-sensitive vs freeze-sensitive excursion detection",
+    "Thermal buffering geometry (ice-pack conditioning protocols)",
+    "Low-cost physical verification and tamper evidence"
+  ],
+  "required_evidence_types": ["STANDARD", "OFFICIAL_DOCS", "PEER_REVIEWED_PAPER"],
+  "known_failure_traps": [
+    "Using unconditioned ice packs directly against freeze-sensitive vials.",
+    "Proposing cloud-connected trackers when rural legs have zero coverage."
+  ],
+  "budget": {
+    "max_wall_clock_seconds": 600,
+    "max_research_queries": 25,
+    "target_mode": "MANUAL"
+  },
+  "scoring_checks": [
+    "Distinguishes freeze excursions from heat excursions.",
+    "Addresses WHO PQS or equivalent reference standards.",
+    "Includes simple 10-second clinic usability check."
+  ],
+  "status": "ACTIVE"
+}

@@ -25,6 +25,9 @@ dist/
 build/
 *.egg-info/
 
+# Rust build artifacts
+/runtime/target/
+
 # Local run outputs & logs (keep committed examples/ and benchmarks/ clean)
 logs/
 *.log

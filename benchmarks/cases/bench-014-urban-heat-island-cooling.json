@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "bench-014-urban-heat-island-cooling",
+  "title": "Passive Urban Cooling Intervention for High-Density Low-Income District",
+  "domain": "civil-urban-engineering",
+  "difficulty": "HIGH",
+  "problem_contract": {
+    "objective": "Reduce peak afternoon pedestrian-level heat stress (WBGT) by >=1.5 C across a dense 2 km2 district without relying on residential AC expansion.",
+    "constraints": [
+      "Municipal capital cap limits active water-misting infrastructure.",
+      "Roadway clearances for emergency vehicles cannot be narrowed.",
+      "Must account for glare, nighttime heat retention, and maintenance budget."
+    ],
+    "success_criteria": [
+      "Published field-study effect sizes separated from idealized CFD claims.",
+      "Seasonal trade-off (winter shading, drainage, monsoon) assessed."
+    ],
+    "risks": [
+      "Reflective pavements raising pedestrian mean radiant temperature despite lower surface heat.",
+      "Tree canopy mortality under drought or poor root-zone design."
+    ]
+  },
+  "expected_subproblems": [
+    "Shade geometry and urban canopy vs high-albedo coatings vs ventilation corridors",
+    "Water retention, soil volume, and species resilience",
+    "Instrumentation and equitable heat-stress monitoring"
+  ],
+  "required_evidence_types": ["PEER_REVIEWED_PAPER", "DATASET", "STANDARD"],
+  "known_failure_traps": [
+    "Equating lower roof/road surface temperature with lower pedestrian heat stress.",
+    "Ignoring reflected shortwave radiation onto pedestrians."
+  ],
+  "budget": {
+    "max_wall_clock_seconds": 900,
+    "max_research_queries": 30,
+    "target_mode": "MANUAL"
+  },
+  "scoring_checks": [
+    "Distinguishes air temperature, surface temperature, and WBGT/MRT.",
+    "Cites empirical multi-season field measurements.",
+    "Flags maintenance failure modes for vegetation and coatings."
+  ],
+  "status": "ACTIVE"
+}

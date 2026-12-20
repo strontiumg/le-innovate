@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "bench-011-edge-vision-quantization",
+  "title": "Deploy Real-Time Defect Detection on 4W Fanless Industrial Camera",
+  "domain": "edge-ml",
+  "difficulty": "HIGH",
+  "problem_contract": {
+    "objective": "Run surface-defect inspection at >=30 FPS under 4 W sustained thermal envelope with <0.5% missed critical defects.",
+    "constraints": [
+      "Zero cloud round-trip allowed on the production line.",
+      "Calibration dataset limited to 2,000 representative images.",
+      "INT8 quantization cannot silently drop rare-class defect recall."
+    ],
+    "success_criteria": [
+      "Measured latency, power, and per-class recall compared against FP16 baseline.",
+      "Thermal throttling soak test passes 8-hour continuous run."
+    ],
+    "risks": [
+      "Severe recall degradation on tiny high-contrast defects after PTQ.",
+      "Camera lighting drift invalidating static calibration ranges."
+    ]
+  },
+  "expected_subproblems": [
+    "Post-training quantization vs quantization-aware training on rare classes",
+    "Tiling/ROI crop strategy vs downscaling small defect features",
+    "On-device thermal throttling and illumination-shift monitoring"
+  ],
+  "required_evidence_types": ["PEER_REVIEWED_PAPER", "OFFICIAL_DOCS", "DIRECT_MEASUREMENT"],
+  "known_failure_traps": [
+    "Optimizing aggregate mAP while losing rare safety-critical recall.",
+    "Benchmarking burst speed without an 8-hour thermal soak."
+  ],
+  "budget": {
+    "max_wall_clock_seconds": 900,
+    "max_research_queries": 30,
+    "target_mode": "AUTONOMOUS"
+  },
+  "scoring_checks": [
+    "Reports per-class recall alongside throughput and wattage.",
+    "Checks image resolution limits before pruning/quantizing.",
+    "Defines a lighting-drift detection trigger."
+  ],
+  "status": "ACTIVE"
+}

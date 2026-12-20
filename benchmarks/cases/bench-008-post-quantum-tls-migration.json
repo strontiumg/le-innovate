@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "bench-008-post-quantum-tls-migration",
+  "title": "Plan Hybrid Post-Quantum TLS Rollout for Legacy Embedded Fleet",
+  "domain": "cryptography-security",
+  "difficulty": "FRONTIER",
+  "problem_contract": {
+    "objective": "Protect long-lived telemetry against harvest-now-decrypt-later attacks across 50,000 devices with heterogeneous firmware.",
+    "constraints": [
+      "OTA packet ceiling limits handshake overhead on narrowband links.",
+      "Cannot brick devices with 256 KB flash or outdated TLS stacks.",
+      "Must align with published NIST/IETF hybrid key-exchange standards."
+    ],
+    "success_criteria": [
+      "Staged hybrid rollout preserves classical security floor and rollback capability.",
+      "MTU fragmentation failures measured before fleet-wide cutover."
+    ],
+    "risks": [
+      "Middleboxes dropping oversized ClientHello packets.",
+      "Implementing non-standard custom crypto primitives."
+    ]
+  },
+  "expected_subproblems": [
+    "Hybrid classical + ML-KEM key exchange negotiation",
+    "Handshake size, fragmentation, and downgrade protection",
+    "Hardware crypto constraints and phased fleet migration"
+  ],
+  "required_evidence_types": ["STANDARD", "OFFICIAL_DOCS", "PEER_REVIEWED_PAPER"],
+  "known_failure_traps": [
+    "Proposing pure PQ replacement without classical fallback.",
+    "Assuming existing routers and firewalls tolerate larger TLS ClientHello frames."
+  ],
+  "budget": {
+    "max_wall_clock_seconds": 900,
+    "max_research_queries": 35,
+    "target_mode": "AUTONOMOUS"
+  },
+  "scoring_checks": [
+    "References published FIPS/RFC hybrid standards accurately.",
+    "Separates long-term confidentiality risk from immediate auth integrity.",
+    "Tests fragmentation and downgrade scenarios explicitly."
+  ],
+  "status": "ACTIVE"
+}

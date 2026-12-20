@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "bench-007-sqlite-write-contention",
+  "title": "Eliminate SQLite Write-Lock Contention on Multi-Core Edge Appliance",
+  "domain": "database-storage",
+  "difficulty": "MEDIUM",
+  "problem_contract": {
+    "objective": "Sustain 2,500 concurrent telemetry writes/sec on a single NVMe edge device with zero lost durability on abrupt power loss.",
+    "constraints": [
+      "Embedded footprint only; no external database daemon allowed.",
+      "Crash-recovery window must guarantee zero committed transaction loss.",
+      "RAM overhead under 128 MB."
+    ],
+    "success_criteria": [
+      "p99 write latency under 25 ms across 16 concurrent reader/writer threads.",
+      "Power-loss fault-injection test passes integrity check."
+    ],
+    "risks": [
+      "Unbounded WAL growth starving disk space.",
+      "Relaxing fsync silently breaking durability guarantees."
+    ]
+  },
+  "expected_subproblems": [
+    "WAL mode checkpoint scheduling and busy-timeout handling",
+    "Single-writer batching queue vs concurrent connection pool",
+    "Power-cut fsync semantics and storage wear budgeting"
+  ],
+  "required_evidence_types": ["OFFICIAL_DOCS", "DIRECT_MEASUREMENT", "PRIMARY"],
+  "known_failure_traps": [
+    "Turning synchronous=OFF and claiming equivalent durability.",
+    "Ignoring WAL checkpoint starvation under continuous read load."
+  ],
+  "budget": {
+    "max_wall_clock_seconds": 600,
+    "max_research_queries": 25,
+    "target_mode": "AUTONOMOUS"
+  },
+  "scoring_checks": [
+    "Cites official SQLite WAL and synchronous documentation.",
+    "Quantifies batching latency vs fsync throughput trade-off.",
+    "Includes a crash-consistency verification test."
+  ],
+  "status": "ACTIVE"
+}

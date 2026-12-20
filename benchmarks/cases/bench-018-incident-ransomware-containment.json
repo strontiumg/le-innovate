@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "bench-018-incident-ransomware-containment",
+  "title": "Design Rapid Ransomware Blast-Radius Containment for Hybrid Enterprise",
+  "domain": "cybersecurity-operations",
+  "difficulty": "HIGH",
+  "problem_contract": {
+    "objective": "Contain compromised identity or endpoint hosts within 15 minutes while preserving forensic evidence and maintaining offline recovery integrity.",
+    "constraints": [
+      "Hospital/production OT segments cannot suffer unscheduled hard shutdowns.",
+      "Backup infrastructure must survive compromised domain-admin credentials.",
+      "Automation cannot lock out emergency break-glass responders."
+    ],
+    "success_criteria": [
+      "Tabletop and purple-team restore drill proves clean immutable recovery RTO.",
+      "Independent identity plane isolates backup administration."
+    ],
+    "risks": [
+      "Attackers deleting snapshots or hijacking automated containment playbooks.",
+      "Over-broad network isolation causing larger operational harm than the intrusion."
+    ]
+  },
+  "expected_subproblems": [
+    "Identity-plane separation and immutable air-gapped backups",
+    "Tiered containment actions (revoke tokens, segment VLAN, snapshot RAM)",
+    "Offline break-glass communications and restore ordering"
+  ],
+  "required_evidence_types": ["STANDARD", "OFFICIAL_DOCS", "PRIMARY"],
+  "known_failure_traps": [
+    "Trusting backups joined to the same Active Directory / IdP domain.",
+    "Skipping full restore verification until an active breach occurs."
+  ],
+  "budget": {
+    "max_wall_clock_seconds": 900,
+    "max_research_queries": 30,
+    "target_mode": "AUTONOMOUS"
+  },
+  "scoring_checks": [
+    "References published incident response frameworks accurately.",
+    "Separates forensic preservation from immediate eradication.",
+    "Documents break-glass lockout prevention."
+  ],
+  "status": "ACTIVE"
+}

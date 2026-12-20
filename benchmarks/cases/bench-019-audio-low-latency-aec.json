@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "bench-019-audio-low-latency-aec",
+  "title": "Eliminate Acoustic Echo and Double-Talk Clipping in Browser Conferencing",
+  "domain": "signal-processing",
+  "difficulty": "HIGH",
+  "problem_contract": {
+    "objective": "Keep round-trip acoustic echo cancellation path under 20 ms processing budget in WASM without cutting near-end speech during double-talk.",
+    "constraints": [
+      "Must run locally inside standard browser AudioWorklet without GPU dependency.",
+      "Heterogeneous OS Bluetooth headsets introduce variable jitter and clock drift.",
+      "Memory footprint under 16 MB."
+    ],
+    "success_criteria": [
+      "ERLE and PESQ/POLQA (or objective proxy) reported on recorded real-room double-talk sets.",
+      "Handles clock drift across 60-minute call without divergence."
+    ],
+    "risks": [
+      "Clock-rate mismatch between mic and speaker destabilizing adaptive filter.",
+      "Excessive non-linear suppression causing robotic speech artifacts."
+    ]
+  },
+  "expected_subproblems": [
+    "Clock-drift estimation and sample-rate conversion ahead of adaptive filter",
+    "Frequency-domain adaptive filtering (PBFDAF) + double-talk detection",
+    "AudioWorklet real-time allocation safety and Bluetooth latency spikes"
+  ],
+  "required_evidence_types": ["PEER_REVIEWED_PAPER", "OFFICIAL_DOCS", "DIRECT_MEASUREMENT"],
+  "known_failure_traps": [
+    "Testing only on synthetic impulse responses with zero clock drift.",
+    "Running dynamic heap allocations inside the real-time AudioWorklet callback."
+  ],
+  "budget": {
+    "max_wall_clock_seconds": 900,
+    "max_research_queries": 30,
+    "target_mode": "AUTONOMOUS"
+  },
+  "scoring_checks": [
+    "Addresses sample-clock drift explicitly.",
+    "Measures CPU worst-case frame time rather than average only.",
+    "Includes a real-room double-talk test protocol."
+  ],
+  "status": "ACTIVE"
+}

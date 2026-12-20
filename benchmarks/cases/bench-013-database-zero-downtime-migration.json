@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "bench-013-database-zero-downtime-migration",
+  "title": "Migrate 40 TB Live PostgreSQL Cluster Across Major Versions",
+  "domain": "database-operations",
+  "difficulty": "HIGH",
+  "problem_contract": {
+    "objective": "Upgrade a 40 TB production PostgreSQL database across two major versions with under 60 seconds total write freeze and verified rollback.",
+    "constraints": [
+      "Continuous 8,000 TPS peak traffic cannot be dropped.",
+      "Zero silent row loss or sequence drift allowed.",
+      "Dual-write overhead cannot violate disk IOPS headroom."
+    ],
+    "success_criteria": [
+      "Checksummed row-count and sampling verification matches pre-cutover and post-cutover.",
+      "Dry-run timing recorded on production-sized snapshot before scheduling cutover."
+    ],
+    "risks": [
+      "Logical replication lag never catching up under heavy writes.",
+      "Collations or index corruption across OS glibc upgrades."
+    ]
+  },
+  "expected_subproblems": [
+    "Logical replication cutover vs pg_upgrade hard-link vs blue-green standby",
+    "DDL freeze discipline, sequence synchronization, and large-object gaps",
+    "Reverse replication rollback safety and glibc collation checks"
+  ],
+  "required_evidence_types": ["OFFICIAL_DOCS", "DIRECT_MEASUREMENT", "PRIMARY"],
+  "known_failure_traps": [
+    "Forgetting sequences and DDL changes are not automatically synced by logical replication.",
+    "Skipping collation version checks when upgrading underlying OS."
+  ],
+  "budget": {
+    "max_wall_clock_seconds": 900,
+    "max_research_queries": 30,
+    "target_mode": "AUTONOMOUS"
+  },
+  "scoring_checks": [
+    "Cites official PostgreSQL logical replication limitations verbatim.",
+    "Includes explicit reverse-sync rollback window.",
+    "Addresses sequence, DDL, and glibc collation traps."
+  ],
+  "status": "ACTIVE"
+}

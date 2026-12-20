@@ -18,6 +18,7 @@ python3 .agents/skills/le-innovate/scripts/validate_reports.py --role-output exa
 python3 .agents/skills/le-innovate/scripts/validate_reports.py --report examples/sample-manual-report.md --allow-pending
 python3 .agents/skills/le-innovate/scripts/benchmark_runner.py --validate-only
 python3 -m unittest discover -s .agents/skills/le-innovate/tests -v
+(cd runtime && cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test)
 ```
 
 Add or update tests for every behavior change, schema change, or new validation rule.

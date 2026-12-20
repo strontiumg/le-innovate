@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "bench-023-satellite-optical-link",
+  "title": "Maintain High-Availability LEO Optical Ground Links Under Cloud Cover",
+  "domain": "aerospace-telecom",
+  "difficulty": "HIGH",
+  "problem_contract": {
+    "objective": "Achieve >=99.5% annual downlink availability for a LEO earth-observation constellation using optical laser comms plus fallback radio.",
+    "constraints": [
+      "Ground station site cap of 8 regions.",
+      "Eye-safety and aviation-clearance rules govern laser transmission.",
+      "Onboard solid-state buffer limits store-and-forward latency."
+    ],
+    "success_criteria": [
+      "Site-diversity correlation computed from multi-year satellite cloud datasets.",
+      "Clear handoff policy between FSO laser and RF fallback links."
+    ],
+    "risks": [
+      "Assuming weather patterns across nearby sites are statistically independent.",
+      "Atmospheric turbulence/scintillation dropping link margin in clear air."
+    ]
+  },
+  "expected_subproblems": [
+    "Geographically uncorrelated ground-site selection",
+    "Hybrid optical + RF scheduling and onboard storage sizing",
+    "Pointing, acquisition, tracking (PAT) and cloud-nowcasting triggers"
+  ],
+  "required_evidence_types": ["PEER_REVIEWED_PAPER", "DATASET", "STANDARD"],
+  "known_failure_traps": [
+    "Multiplying single-site clear-sky probabilities assuming independence.",
+    "Omitting cloud-free-line-of-sight latency constraints."
+  ],
+  "budget": {
+    "max_wall_clock_seconds": 900,
+    "max_research_queries": 30,
+    "target_mode": "AUTONOMOUS"
+  },
+  "scoring_checks": [
+    "Accounts for spatial cloud-cover correlation.",
+    "Separates atmospheric attenuation from turbulence fading.",
+    "Quantifies onboard buffer vs RF backup trade-off."
+  ],
+  "status": "ACTIVE"
+}

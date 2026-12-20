@@ -17,10 +17,11 @@
 | JSON Schemas (`agent-catalog`, `role-output`, `benchmark-case`) | **Working** | Draft 2020-12 schemas + stdlib-only validator |
 | Report scaffolding & validation (`init_report.py`, `validate_reports.py`) | **Working** | Enforces 100/100 role IDs, exact names, manual controls, autonomous Stage I sections, and weighted scorecard arithmetic |
 | Automated test suite (`unittest`, zero third-party deps) | **Working** | Python 3.9+ stdlib |
-| Benchmark harness & 6 seed cases | **Working (unexecuted)** | Harness validates cases & computes real metrics; end-to-end scores are **`NOT YET MEASURED`** |
+| Benchmark harness & 30 frozen cases | **Working (cases validated)** | 30/30 cases pass schema checks; structural baseline recorded; all 14 live LLM quality scores remain **`NOT YET MEASURED`** |
+| Phase 1 Core Rust runtime (`runtime/`) | **Working (offline/simulated)** | Zero external crates, FIPS 180-4 SHA-256 verification, DAG waves, bounded concurrency/retries, cancellation, budget caps, JSONL audit log, atomic checkpoints, 100/100 validator |
 | Jev structured decision adapter (`jev_adapter.py`) | **Interface ready / Pending live key** | Targets TypeSafe AI System One API (`choice`, `score`, `noul`); defaults to `PENDING_INTEGRATION` + deterministic fallback |
 | Multi-model provider execution | **Host-dependent / Planned** | Uses distinct providers only when configured; single-model disclosed explicitly otherwise |
-| Standalone Rust orchestration runtime & optional SIMD/NEON kernels | **Roadmap (Phases 1–7)** | Specified in `docs/ARCHITECTURE.md` and `docs/IMPLEMENTATION_ROADMAP.md`, not yet built |
+| Research connectors, SQLite ledger & optional SIMD/NEON kernels | **Roadmap (Phases 2–7)** | Specified in `docs/ARCHITECTURE.md` and `docs/IMPLEMENTATION_ROADMAP.md`, not yet built |
 
 ### Catalog Recovery Note
 
@@ -126,10 +127,32 @@ python3 .agents/skills/le-innovate/scripts/benchmark_runner.py --validate-only
 python3 .agents/skills/le-innovate/scripts/benchmark_runner.py
 ```
 
-Run the automated test suite (no external dependencies required):
+Run the automated Python test suite (no external dependencies required):
 
 ```bash
 python3 -m unittest discover -s .agents/skills/le-innovate/tests -v
+```
+
+Build, test, and run the Phase 1 zero-dependency Rust runtime (`runtime/`, Rust 1.88+):
+
+```bash
+cd runtime
+cargo fmt --check
+cargo clippy --all-targets -- -D warnings
+cargo test
+cargo build --release
+
+./target/release/le-innovate-runtime verify-catalog \
+  --catalog ../.agents/skills/le-innovate/references/agent-catalog.json \
+  --source ../.agents/skills/le-innovate/references/100_inventive_minds.md
+
+./target/release/le-innovate-runtime simulate \
+  --catalog ../.agents/skills/le-innovate/references/agent-catalog.json \
+  --source ../.agents/skills/le-innovate/references/100_inventive_minds.md \
+  --brief "Design zero-downtime cache failover" \
+  --out-dir ../run-outputs/sim-001 \
+  --max-concurrency 10 \
+  --max-retries 2
 ```
 
 ---
@@ -149,8 +172,8 @@ Copy `.env.example` to `.env` (never commit `.env`) only if configuring optional
 
 - No pre-existing `agent-catalog.json` was available, so `analytical_lens` and `signature_question` are derived strictly from the verbatim sentences in `100_inventive_minds.md`.
 - `TypeSafeJevClient` has **not** been executed against the live TypeSafe API in this environment.
-- Multi-model adapters and the Rust orchestration core are designed in documentation, not yet implemented.
-- Only 6 seed benchmark cases exist so far (target: 30–50 cases); no end-to-end LLM run scores have been recorded yet (`NOT YET MEASURED`).
+- Live multi-model adapters, SQLite evidence ledger, research connectors, and optional SIMD/NEON kernels (Phases 2–7) are designed in documentation, not yet implemented.
+- All 30 frozen benchmark cases validate structurally, but no end-to-end LLM run scores have been recorded yet (`NOT YET MEASURED`). The Phase 1 Rust runtime `SimulatedProvider` only validates orchestration mechanics, retries, cancellation, budget enforcement, persistence, and 100/100 completion accounting.
 - Single-model Antigravity sessions running sequentially must label role findings `SIMULATED_SEQUENTIAL`, not independent multi-agent dispatches.
 
 ---

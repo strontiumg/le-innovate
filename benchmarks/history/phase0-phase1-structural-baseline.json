@@ -1,0 +1,38 @@
+{
+  "schema_version": "2.0.0",
+  "record_type": "PHASE0_PHASE1_STRUCTURAL_BASELINE",
+  "system_version": "le-innovate-v2.1.0-milestone1",
+  "recorded_date": "2026-12-20",
+  "host_platform": "darwin-arm64",
+  "rust_toolchain": "rustc 1.100.1",
+  "llm_execution_performed": false,
+  "note": "Captures measured Phase 0/1 deterministic structural checks and offline Rust stub orchestration overhead only. All live LLM / research / end-to-end quality metrics remain NOT YET MEASURED.",
+  "structural_checks": {
+    "catalog_role_count_verified": 100,
+    "catalog_source_sha256": "9c5bbf7c6e1df211994d51273120eeb2912624e05496df3bc8c284708de994a4",
+    "benchmark_cases_validated": 30,
+    "benchmark_target_range": "30-50",
+    "rust_external_dependencies": 0,
+    "rust_release_binary_bytes": 785184,
+    "rust_simulated_100_role_wall_clock_seconds": 0.06,
+    "rust_simulated_overhead_note": "Offline SimulatedProvider stub only (concurrency=10, 10 atomic checkpoints + JSONL audit log); does NOT measure remote LLM latency.",
+    "rust_partial_failure_test_exit_code": 1,
+    "rust_partial_failure_succeeded_count": 99
+  },
+  "recorded_metrics_summary": {
+    "role_completion_rate": "NOT YET MEASURED",
+    "research_question_coverage": "NOT YET MEASURED",
+    "primary_source_ratio": "NOT YET MEASURED",
+    "claim_citation_support": "NOT YET MEASURED",
+    "contradiction_detection": "NOT YET MEASURED",
+    "logical_validity_rubric": "NOT YET MEASURED",
+    "counterargument_strength": "NOT YET MEASURED",
+    "independent_verification_rate": "NOT YET MEASURED",
+    "calibration_brier_score": "NOT YET MEASURED",
+    "reproducibility": "NOT YET MEASURED",
+    "cost_usd_per_run": "NOT YET MEASURED",
+    "latency_p50_seconds": "NOT YET MEASURED",
+    "latency_p95_seconds": "NOT YET MEASURED",
+    "user_rated_usefulness": "NOT YET MEASURED"
+  }
+}

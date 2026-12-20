@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "bench-016-clinical-trial-dropout",
+  "title": "Reduce Decentralized Clinical Trial Attrition While Preserving Statistical Power",
+  "domain": "biomedical-research",
+  "difficulty": "HIGH",
+  "problem_contract": {
+    "objective": "Lower 12-month participant dropout from 28% to <=18% without introducing differential bias between treatment and control arms.",
+    "constraints": [
+      "Must comply with informed-consent ethics and IRB governance.",
+      "Coercive compensation schemes prohibited.",
+      "Primary endpoint blinding and missing-data protocol must stay intact."
+    ],
+    "success_criteria": [
+      "Distinguishes MCAR, MAR, and MNAR missingness assumptions.",
+      "Pre-specified sensitivity analysis for attrition bias included."
+    ],
+    "risks": [
+      "Digital-only protocols excluding older or low-bandwidth cohorts.",
+      "Unblinding triggered by frequent remote symptom prompts."
+    ]
+  },
+  "expected_subproblems": [
+    "Visit-burden simplification vs passive sensor capture",
+    "Inclusive analog/phone fallback channels for equity",
+    "Statistical handling of missing outcomes and tipping-point analysis"
+  ],
+  "required_evidence_types": ["PEER_REVIEWED_PAPER", "STANDARD", "DATASET"],
+  "known_failure_traps": [
+    "Assuming last-observation-carried-forward fixes biased dropout.",
+    "Treating digital wearable compliance as uniform across age groups."
+  ],
+  "budget": {
+    "max_wall_clock_seconds": 900,
+    "max_research_queries": 30,
+    "target_mode": "MANUAL"
+  },
+  "scoring_checks": [
+    "Cites regulatory guidance on missing clinical trial data.",
+    "Separates operational retention tactics from statistical imputation.",
+    "Addresses demographic selection bias explicitly."
+  ],
+  "status": "ACTIVE"
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "bench-025-scientific-replication-pipeline",
+  "title": "Eliminate Data-Leakage Failures in Automated ML Science Benchmarks",
+  "domain": "scientific-reproducibility",
+  "difficulty": "HIGH",
+  "problem_contract": {
+    "objective": "Design an evaluation harness that prevents train-test contamination, p-hacking, and unrecorded hyperparameter sweeps across a multi-lab consortium.",
+    "constraints": [
+      "Participating labs cannot always share proprietary raw training sets.",
+      "Must remain fast enough for iterative weekly model submissions.",
+      "Metric definitions must stay immutable once a cycle opens."
+    ],
+    "success_criteria": [
+      "Explicit holdout isolation, pre-registration hashes, and multi-seed variance reporting.",
+      "Auditable rejection of submissions that touch forbidden evaluation artifacts."
+    ],
+    "risks": [
+      "Pre-trained foundation models memorizing public benchmark questions.",
+      "Leaderboard overfitting via unlimited submission probing."
+    ]
+  },
+  "expected_subproblems": [
+    "Dynamic/private holdout generation vs static published benchmarks",
+    "Submission rate limiting and confidence-interval ranking",
+    "Environment locking, seed logging, and negative-result archival"
+  ],
+  "required_evidence_types": ["PEER_REVIEWED_PAPER", "PRIMARY", "DATASET"],
+  "known_failure_traps": [
+    "Ranking models by point-estimate accuracy without uncertainty bands.",
+    "Ignoring indirect leakage via web-scraped pretraining corpora."
+  ],
+  "budget": {
+    "max_wall_clock_seconds": 900,
+    "max_research_queries": 30,
+    "target_mode": "AUTONOMOUS"
+  },
+  "scoring_checks": [
+    "Separates training contamination from test-set probing overfitting.",
+    "Requires uncertainty intervals and multiple seeds.",
+    "Proposes a concrete negative-result preservation rule."
+  ],
+  "status": "ACTIVE"
+}

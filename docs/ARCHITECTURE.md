@@ -11,8 +11,11 @@
    - Stdlib-only Python tooling (`build_catalog.py`, `validate_catalog.py`, `init_report.py`, `validate_reports.py`, `jev_adapter.py`, `benchmark_runner.py`)
    - Manual and autonomous Markdown report templates enforcing 100/100 role accounting and weighted scorecard arithmetic
    - 6 seed benchmark cases + scoring rubric + unexecuted baseline template
-2. **Planned Standalone Runtime (Phases 1–7, Not Yet Implemented):**
-   - Rust orchestration core, persistent SQLite evidence ledger, live multi-model provider adapters, live Jev Rust adapter, independent verifier runners, regression dashboard, and profiled optional native acceleration.
+2. **Implemented Today — Phase 1 Core Rust Runtime (`runtime/`):**
+   - Zero-dependency safe Rust (`edition = "2021"`, `rust-version = "1.88"`, zero `unsafe`, zero external crates)
+   - Modules: `error.rs`, `json.rs` (strict RFC 8259 parser with nesting cap), `catalog.rs` (pure-Rust FIPS 180-4 SHA-256 verification + immutable `agent-001`..`agent-100` loader), `provider.rs` (`ModelProvider` trait + `SimulatedProvider`), `audit.rs` (append-only JSONL log + atomic temp-file/sync/rename persistence), `scheduler.rs` (Kahn DAG waves, bounded `std::thread::scope` concurrency, bounded retries, cancellation, budget caps, 100/100 completion validator), and CLI binary `le-innovate-runtime`
+3. **Planned Standalone Extensions (Phases 2–7, Not Yet Implemented):**
+   - Persistent SQLite evidence ledger, live research connectors, live multi-model provider adapters, live Jev Rust adapter, independent verifier runners, regression dashboard, and profiled optional native acceleration.
 
 ## Logical Architecture
 

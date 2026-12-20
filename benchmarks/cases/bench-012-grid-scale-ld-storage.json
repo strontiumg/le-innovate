@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "bench-012-grid-scale-ld-storage",
+  "title": "Compare Multi-Day Energy Storage Options for Isolated Microgrid",
+  "domain": "energy-systems",
+  "difficulty": "HIGH",
+  "problem_contract": {
+    "objective": "Bridge 72-hour low-wind, low-solar winter deficits for a 5 MW island community with lowest lifecycle cost and verified safety profile.",
+    "constraints": [
+      "Limited flat land footprint excludes large pumped-hydro reservoirs.",
+      "Ambient winter temperature reaches -20 C.",
+      "Must separate proven commercial deployments from lab prototypes."
+    ],
+    "success_criteria": [
+      "Levelized cost assumptions cited with year, geography, and discount rate.",
+      "Round-trip efficiency, calendar degradation, and cold-weather derating quantified."
+    ],
+    "risks": [
+      "Extrapolating lab cycle-life claims directly to 20-year grid assets.",
+      "Ignoring cold-weather heating parasitic load."
+    ]
+  },
+  "expected_subproblems": [
+    "Flow batteries vs iron-air vs LFP + renewable overbuild vs hydrogen",
+    "Cold-weather thermal management and site permitting",
+    "Technology readiness level (TRL) risk and bankability"
+  ],
+  "required_evidence_types": ["PEER_REVIEWED_PAPER", "DATASET", "PRIMARY"],
+  "known_failure_traps": [
+    "Mixing 2035 cost projections with 2025 commercial quotes.",
+    "Ignoring parasitic heating losses at -20 C."
+  ],
+  "budget": {
+    "max_wall_clock_seconds": 900,
+    "max_research_queries": 35,
+    "target_mode": "MANUAL"
+  },
+  "scoring_checks": [
+    "Reports TRL separately from modeled LCOS.",
+    "Includes sensitivity analysis on discount rate and duration.",
+    "Accounts for winter self-heating energy."
+  ],
+  "status": "ACTIVE"
+}

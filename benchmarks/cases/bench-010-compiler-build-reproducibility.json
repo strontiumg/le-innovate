@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "bench-010-compiler-build-reproducibility",
+  "title": "Achieve Bit-for-Bit Reproducible Builds in Multi-Language Monorepo",
+  "domain": "build-systems-compilers",
+  "difficulty": "MEDIUM",
+  "problem_contract": {
+    "objective": "Ensure identical SHA-256 artifact outputs across two independent Linux CI hosts built on different days and directory paths.",
+    "constraints": [
+      "Must preserve existing debug symbol generation (separate stripped artifacts allowed).",
+      "CI build-time regression must stay under 10%.",
+      "No network access permitted inside the build sandbox."
+    ],
+    "success_criteria": [
+      "Two clean-room builds produce byte-identical release binaries and SBOM manifests.",
+      "Diff harness pinpoints exact non-deterministic byte offsets when regressions occur."
+    ],
+    "risks": [
+      "Hidden timestamps, locale sorting, or absolute build paths embedded in outputs.",
+      "Unpinned transitive dependency resolution."
+    ]
+  },
+  "expected_subproblems": [
+    "Toolchain pinning, SOURCE_DATE_EPOCH, and path prefix remapping",
+    "Filesystem ordering, parallel linker determinism, and archive metadata",
+    "Automated diffoscope-style verification gate in CI"
+  ],
+  "required_evidence_types": ["OFFICIAL_DOCS", "STANDARD", "DIRECT_MEASUREMENT"],
+  "known_failure_traps": [
+    "Fixing timestamps only while ignoring embedded build paths or RNG seeds.",
+    "Assuming container base image tags are immutable without digest pinning."
+  ],
+  "budget": {
+    "max_wall_clock_seconds": 600,
+    "max_research_queries": 25,
+    "target_mode": "AUTONOMOUS"
+  },
+  "scoring_checks": [
+    "Identifies at least four concrete sources of build non-determinism.",
+    "Separates build provenance attestation from output determinism.",
+    "Provides a reproducible two-host differential check."
+  ],
+  "status": "ACTIVE"
+}

@@ -27,9 +27,9 @@ Measure whether changes to prompts, orchestration, retrieval, models, or Jev rou
 | `latency_p95_seconds` | 95th-percentile end-to-end wall-clock duration | seconds or `NOT YET MEASURED` |
 | `user_rated_usefulness` | Human usefulness rating kept separate from factual correctness | `0.0–5.0` or `NOT YET MEASURED` |
 
-## Scaling from 6 Seed Cases to 30–50 Cases
+## Frozen 30-Case Suite (Expandable to 50 Cases)
 
-This repository ships **6 seed benchmark cases** in `benchmarks/cases/` spanning distributed systems, safety engineering, public infrastructure, AI reliability, healthcare operations, and supply chains. To reach the Phase 0 target of 30–50 cases:
+This repository ships **30 frozen benchmark cases** in `benchmarks/cases/` (`bench-001` through `bench-030`) spanning distributed systems, safety engineering, public infrastructure, AI reliability, healthcare operations, supply chains, storage, cryptography, clean energy, build reproducibility, edge ML, urban cooling, agronomy, biomedical research, robotics, cybersecurity, DSP, privacy, semiconductors, structural engineering, aerospace telecom, cold-chain logistics, scientific reproducibility, materials, formal methods, routing, additive manufacturing, and flood warning. To expand toward 50 cases:
 
 1. Add cases using `references/benchmark-case.schema.json`.
 2. Balance across domains (engineering, software, science, hardware, policy/operations, economics, failure-analysis) and difficulty (`LOW`, `MEDIUM`, `HIGH`, `FRONTIER`).

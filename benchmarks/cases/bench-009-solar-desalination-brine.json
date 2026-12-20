@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "bench-009-solar-desalination-brine",
+  "title": "Zero-Grid Coastal Brackish Desalination With Safe Brine Handling",
+  "domain": "clean-energy-water",
+  "difficulty": "HIGH",
+  "problem_contract": {
+    "objective": "Produce 10,000 L/day of potable water from brackish groundwater (3,000–6,000 ppm TDS) using intermittent solar power without dumping untreated concentrate inland.",
+    "constraints": [
+      "No diesel backup allowed.",
+      "Capital budget capped at $85,000 USD equivalent.",
+      "Operator skill limited to monthly scheduled maintenance."
+    ],
+    "success_criteria": [
+      "Specific energy consumption and recovery ratio backed by published plant data.",
+      "Documented brine disposal or beneficial-reuse pathway."
+    ],
+    "risks": [
+      "Membrane scaling and biofouling collapsing output during variable pressure.",
+      "Inland soil salinization from unlined evaporation ponds."
+    ]
+  },
+  "expected_subproblems": [
+    "Battery-buffered RO vs variable-speed direct-drive RO vs electrodialysis",
+    "Pretreatment and antiscalant dosing for seasonal feed shifts",
+    "Concentrate management, monitoring, and local spare-parts sourcing"
+  ],
+  "required_evidence_types": ["PEER_REVIEWED_PAPER", "DATASET", "STANDARD"],
+  "known_failure_traps": [
+    "Designing for seawater RO energy specs when feed is brackish.",
+    "Treating brine disposal as an afterthought outside total CAPEX."
+  ],
+  "budget": {
+    "max_wall_clock_seconds": 900,
+    "max_research_queries": 35,
+    "target_mode": "MANUAL"
+  },
+  "scoring_checks": [
+    "Includes mass balance on feed, permeate, and brine streams.",
+    "Compares battery sizing against water-tank storage economics.",
+    "States local environmental regulation gaps honestly."
+  ],
+  "status": "ACTIVE"
+}

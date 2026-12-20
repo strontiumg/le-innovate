@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "bench-015-precision-ag-irrigation",
+  "title": "Cut Agricultural Groundwater Pumping Without Yield Loss in Semi-Arid Basin",
+  "domain": "agronomy-sensors",
+  "difficulty": "MEDIUM",
+  "problem_contract": {
+    "objective": "Reduce seasonal irrigation water withdrawal by >=20% across 500 ha of smallholder plots without lowering grain yield >3%.",
+    "constraints": [
+      "Intermittent cellular connectivity across rural parcels.",
+      "Sensor calibration drift cannot silently trigger under-irrigation.",
+      "Payback period must stay under 3 growing seasons."
+    ],
+    "success_criteria": [
+      "Randomized split-plot pilot design with weather-normalized control.",
+      "Offline manual irrigation fallback documented."
+    ],
+    "risks": [
+      "Soil salinity buildup under deficit irrigation.",
+      "Low-cost capacitive sensors drifting wildly with soil EC and clay content."
+    ]
+  },
+  "expected_subproblems": [
+    "Soil-moisture sensing vs satellite ET vs tensiometer calibration",
+    "Deficit irrigation timing relative to crop phenology",
+    "Salinity leaching fraction and cooperative maintenance model"
+  ],
+  "required_evidence_types": ["PEER_REVIEWED_PAPER", "DATASET", "PRIMARY"],
+  "known_failure_traps": [
+    "Using raw uncalibrated capacitive moisture readings across mixed soils.",
+    "Omitting leaching water needed to control root-zone salinity."
+  ],
+  "budget": {
+    "max_wall_clock_seconds": 600,
+    "max_research_queries": 25,
+    "target_mode": "MANUAL"
+  },
+  "scoring_checks": [
+    "Separates crop-sensitive growth stages for deficit tolerance.",
+    "Includes sensor calibration protocol against gravimetric samples.",
+    "Models 3-season payback including replacement labor."
+  ],
+  "status": "ACTIVE"
+}

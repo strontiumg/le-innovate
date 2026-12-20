@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "bench-028-last-mile-route-uncertainty",
+  "title": "Cut Failed Urban Deliveries Under Traffic and Customer-Absence Volatility",
+  "domain": "operations-optimization",
+  "difficulty": "MEDIUM",
+  "problem_contract": {
+    "objective": "Lower failed first-attempt deliveries by >=25% and fuel/energy cost per successful drop across a 120-van metro fleet.",
+    "constraints": [
+      "Driver shift hours and legal rest breaks are hard constraints.",
+      "Customer app adoption is only 45% (must work for SMS/voice-only recipients).",
+      "No new dedicated micro-depot leases in year one."
+    ],
+    "success_criteria": [
+      "Compares solver re-optimization against simple operational changes (pickup lockers, time windows).",
+      "Backtest accounts for real traffic tail variance, not static mean speeds."
+    ],
+    "risks": [
+      "Over-tightening route schedules causing cascading late-window misses.",
+      "Optimizing van distance while increasing failed-drop repeat trips."
+    ]
+  },
+  "expected_subproblems": [
+    "Stochastic VRP time windows vs pickup-point consolidation",
+    "Low-friction customer confirmation channels",
+    "Driver override feedback loops and slack allocation"
+  ],
+  "required_evidence_types": ["PEER_REVIEWED_PAPER", "DATASET", "DIRECT_MEASUREMENT"],
+  "known_failure_traps": [
+    "Solving deterministic mean-travel-time VRP for volatile traffic.",
+    "Ignoring non-app customers during notification design."
+  ],
+  "budget": {
+    "max_wall_clock_seconds": 600,
+    "max_research_queries": 25,
+    "target_mode": "AUTONOMOUS"
+  },
+  "scoring_checks": [
+    "Measures cost per successful drop rather than raw route kilometers.",
+    "Compares non-algorithmic locker/window options against ML/VRP.",
+    "Models slack buffers against late-arrival cascades."
+  ],
+  "status": "ACTIVE"
+}

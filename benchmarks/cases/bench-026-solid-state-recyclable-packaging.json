@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "bench-026-solid-state-recyclable-packaging",
+  "title": "Replace Multi-Layer Plastic Film Without Spiking Food Spoilage",
+  "domain": "materials-sustainability",
+  "difficulty": "MEDIUM",
+  "problem_contract": {
+    "objective": "Transition a dry-snack and coffee pouch line to mono-material recyclable packaging while preserving >=90% of current shelf life.",
+    "constraints": [
+      "Must run on existing vertical form-fill-seal heat-sealing lines.",
+      "Unit packaging cost increase <= 18%.",
+      "Food-contact regulatory compliance required in EU and US markets."
+    ],
+    "success_criteria": [
+      "Moisture (WVTR) and oxygen (OTR) barrier targets compared quantitatively.",
+      "End-of-life claim backed by actual municipal recycling acceptance, not lab compostability alone."
+    ],
+    "risks": [
+      "Lower barrier strength increasing food waste (worse total lifecycle carbon).",
+      "Heat-seal jaw window narrowing and raising scrap rate."
+    ]
+  },
+  "expected_subproblems": [
+    "Barrier-layer chemistry (EVOH / SiOx / AlOx) vs recycling-stream compatibility",
+    "Heat-seal mechanics on existing line speed",
+    "Lifecycle tradeoff between packaging footprint and food spoilage emissions"
+  ],
+  "required_evidence_types": ["PEER_REVIEWED_PAPER", "STANDARD", "PATENT"],
+  "known_failure_traps": [
+    "Citing industrial-compostable badges as equivalent to curbside recyclable.",
+    "Omitting spoiled-product emissions when evaluating packaging changes."
+  ],
+  "budget": {
+    "max_wall_clock_seconds": 600,
+    "max_research_queries": 25,
+    "target_mode": "MANUAL"
+  },
+  "scoring_checks": [
+    "Quantifies WVTR/OTR requirements.",
+    "Distinguishes lab recyclability from real municipal sorting.",
+    "Includes accelerated shelf-life verification test."
+  ],
+  "status": "ACTIVE"
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "bench-022-bridge-fatigue-monitoring",
+  "title": "Prioritize Structural Fatigue Inspection on Aging Steel Truss Bridges",
+  "domain": "structural-engineering",
+  "difficulty": "HIGH",
+  "problem_contract": {
+    "objective": "Allocate limited non-destructive testing (NDT) inspection crews to detect critical weld fatigue cracks before failure while cutting false dispatch alarms.",
+    "constraints": [
+      "No destructive sampling permitted on in-service spans.",
+      "Harsh freeze-thaw environment degrades exposed strain gauges.",
+      "Regulatory code governs mandatory maximum inspection intervals."
+    ],
+    "success_criteria": [
+      "Separates physics-based crack-growth models from anomaly-detection heuristics.",
+      "Defines missed-detection risk bounds and sensor-failure diagnostics."
+    ],
+    "risks": [
+      "Treating silent sensor dropout or temperature drift as safe baseline.",
+      "Over-trusting global vibration modes that miss localized weld cracks."
+    ]
+  },
+  "expected_subproblems": [
+    "Global modal frequency shifts vs local acoustic emission / strain / ultrasonic NDT",
+    "Thermal-expansion compensation and gauge drift diagnostics",
+    "Risk-based inspection scheduling compliant with bridge codes"
+  ],
+  "required_evidence_types": ["STANDARD", "PEER_REVIEWED_PAPER", "DATASET"],
+  "known_failure_traps": [
+    "Assuming whole-bridge frequency shifts reliably expose small local cracks.",
+    "Ignoring statutory minimum inspection mandates."
+  ],
+  "budget": {
+    "max_wall_clock_seconds": 900,
+    "max_research_queries": 30,
+    "target_mode": "MANUAL"
+  },
+  "scoring_checks": [
+    "Distinguishes local crack detection sensitivity from global vibration.",
+    "Models thermal drift confounding.",
+    "Preserves statutory inspection floors."
+  ],
+  "status": "ACTIVE"
+}

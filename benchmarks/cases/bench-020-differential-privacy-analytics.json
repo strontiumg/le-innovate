@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "bench-020-differential-privacy-analytics",
+  "title": "Publish Aggregate Health Telemetry Under Formal Differential Privacy",
+  "domain": "privacy-statistics",
+  "difficulty": "HIGH",
+  "problem_contract": {
+    "objective": "Enable weekly regional symptom-trend dashboards over sensitive patient logs while bounding individual re-identification risk mathematically.",
+    "constraints": [
+      "Raw individual rows must never leave the hospital enclave.",
+      "Must account for repeated weekly queries (privacy budget composition).",
+      "Dashboard users need honest uncertainty intervals around noisy counts."
+    ],
+    "success_criteria": [
+      "Explicit epsilon/delta definition, adjacency unit, and composition accounting.",
+      "Utility error quantified separately for small rural vs large urban cohorts."
+    ],
+    "risks": [
+      "Setting epsilon arbitrarily high and calling output 'private'.",
+      "Ignoring user-level vs event-level adjacency when patients visit repeatedly."
+    ]
+  },
+  "expected_subproblems": [
+    "Event-level vs user-level privacy unit and contribution bounding",
+    "Composition budget renewal and suppression rules for tiny buckets",
+    "Communicating noise intervals to non-statistician clinicians"
+  ],
+  "required_evidence_types": ["PEER_REVIEWED_PAPER", "STANDARD", "OFFICIAL_DOCS"],
+  "known_failure_traps": [
+    "Reporting k-anonymity or simple rounding as formal differential privacy.",
+    "Forgetting longitudinal composition across 52 weekly releases."
+  ],
+  "budget": {
+    "max_wall_clock_seconds": 900,
+    "max_research_queries": 30,
+    "target_mode": "MANUAL"
+  },
+  "scoring_checks": [
+    "Defines the exact privacy unit and sensitivity bound.",
+    "Shows cumulative annual privacy budget math.",
+    "Flags small-cell utility degradation honestly."
+  ],
+  "status": "ACTIVE"
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "bench-030-flood-early-warning-gauges",
+  "title": "Design Resilient Flash-Flood Early Warning for Ungauged Mountain Watershed",
+  "domain": "climate-hazard-systems",
+  "difficulty": "HIGH",
+  "problem_contract": {
+    "objective": "Provide >=45-minute actionable warning lead time for downstream villages during convective cloudbursts with <=10% false-alarm ratio.",
+    "constraints": [
+      "Grid power and cell towers frequently fail during intense storms.",
+      "High sediment and debris loads destroy submerged pressure sensors.",
+      "Local warnings must remain intelligible to non-readers and across dialects."
+    ],
+    "success_criteria": [
+      "Compares non-contact radar/ultrasonic gauges + satellite nowcasting + community sirens.",
+      "Defines degraded-mode operation when telemetry drops."
+    ],
+    "risks": [
+      "Warning fatigue from repeated false alarms reducing evacuation compliance.",
+      "Sensor destruction exactly at peak flood stage."
+    ]
+  },
+  "expected_subproblems": [
+    "Non-contact upstream sensing and debris-resilient mounting",
+    "Off-grid radio mesh (LoRa/VHF) and solar/battery winter autonomy",
+    "Human warning comprehension, evacuation drills, and false-alarm governance"
+  ],
+  "required_evidence_types": ["PEER_REVIEWED_PAPER", "DATASET", "STANDARD"],
+  "known_failure_traps": [
+    "Relying on cloud-dependent cell SMS alerts during grid/tower outages.",
+    "Using fragile in-stream sensors prone to debris sweep-out."
+  ],
+  "budget": {
+    "max_wall_clock_seconds": 900,
+    "max_research_queries": 30,
+    "target_mode": "MANUAL"
+  },
+  "scoring_checks": [
+    "Explicitly handles telecom outage failure modes.",
+    "Separates hydrological lead time from human evacuation time.",
+    "Evaluates false-alarm fatigue and maintenance ownership."
+  ],
+  "status": "ACTIVE"
+}

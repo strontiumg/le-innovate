@@ -6,8 +6,9 @@ Benchmarking evaluates decision rigor across **separate, non-collapsed dimension
 - Runner: `.agents/skills/le-innovate/scripts/benchmark_runner.py`
 - Protocol: `.agents/skills/le-innovate/references/benchmark-protocol.md`
 - Rubric: `benchmarks/rubrics/scoring-rubric.md`
-- Seed cases (6): `benchmarks/cases/bench-001-*.json` through `bench-006-*.json`
+- Seed/frozen cases (30): `benchmarks/cases/bench-001-*.json` through `bench-030-*.json`
 - Unexecuted baseline template: `benchmarks/history/baseline-template.json`
+- Recorded Phase 0/1 structural baseline: `benchmarks/history/phase0-phase1-structural-baseline.json` (deterministic checks and offline Rust stub overhead only; all live LLM metrics remain `NOT YET MEASURED`)
 
 ## Current Measurement Status
 
@@ -35,7 +36,7 @@ python3 .agents/skills/le-innovate/scripts/benchmark_runner.py \
   --output benchmarks/history/<eval-file>.json
 ```
 
-## Scaling to 30–50 Cases
+## Expanding Beyond 30 Cases (Target: 30–50)
 
 1. Add new JSON files under `benchmarks/cases/` matching `^bench-[0-9]{3}-[a-z0-9-]+\.json$`.
 2. Include explicit `problem_contract`, `expected_subproblems`, `required_evidence_types`, `known_failure_traps`, `budget`, and `scoring_checks`.

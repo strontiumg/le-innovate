@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "bench-029-additive-mfg-anisotropy",
+  "title": "Qualify 3D-Printed Titanium Brackets for Fatigue-Critical Drone Frames",
+  "domain": "precision-manufacturing",
+  "difficulty": "HIGH",
+  "problem_contract": {
+    "objective": "Reduce bracket mass by >=20% using laser powder-bed fusion (LPBF) while passing high-cycle vibration fatigue equivalent to machined billet.",
+    "constraints": [
+      "Unit recurring cost <= 1.4x CNC-machined part at 500 units/year.",
+      "Full traceability of powder reuse batches required.",
+      "Post-processing lead time must stay under 10 business days."
+    ],
+    "success_criteria": [
+      "Build-orientation anisotropy, surface roughness, and HIP/machining steps quantified.",
+      "CT/NDT porosity acceptance criteria backed by fatigue literature."
+    ],
+    "risks": [
+      "As-built surface roughness triggering premature fatigue crack initiation.",
+      "Powder oxygen pickup across reuse cycles embrittling parts."
+    ]
+  },
+  "expected_subproblems": [
+    "As-built vs HIP + localized surface machining fatigue recovery",
+    "Build orientation, support removal, and residual stress distortion",
+    "Batch qualification coupons and CT porosity screening economics"
+  ],
+  "required_evidence_types": ["PEER_REVIEWED_PAPER", "STANDARD", "PATENT"],
+  "known_failure_traps": [
+    "Using isotropic bulk-titanium datasheet values for LPBF fatigue design.",
+    "Counting only print time while omitting HIP, machining, and NDT costs."
+  ],
+  "budget": {
+    "max_wall_clock_seconds": 900,
+    "max_research_queries": 30,
+    "target_mode": "AUTONOMOUS"
+  },
+  "scoring_checks": [
+    "Separates static yield strength from high-cycle fatigue.",
+    "Includes powder reuse tracking and post-processing cost.",
+    "Defines coupon-level destructive validation plan."
+  ],
+  "status": "ACTIVE"
+}
