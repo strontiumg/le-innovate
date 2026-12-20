@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "bench-002-battery-thermal-safety",
+  "title": "Thermal Runaway Mitigation in High-Density Portable Battery Packs",
+  "domain": "hardware-safety",
+  "difficulty": "FRONTIER",
+  "problem_contract": {
+    "objective": "Reduce cell-to-cell thermal propagation risk in compact lithium-ion packs while adding less than 8% total mass.",
+    "constraints": [
+      "Pack enclosure volume fixed by existing industrial chassis.",
+      "Must remain serviceable at target BOM increase under 12%.",
+      "Must reference applicable safety test standards (e.g., UL/IEC/UN transport)."
+    ],
+    "success_criteria": [
+      "Single-cell nail-penetration or heater-trigger does not propagate to adjacent modules.",
+      "Sensor/BMS fault modes documented with fail-safe behavior."
+    ],
+    "risks": [
+      "Thermal runaway venting igniting adjacent cells.",
+      "Over-reliance on software BMS checks during physical short circuit."
+    ]
+  },
+  "expected_subproblems": [
+    "Passive thermal barriers and phase-change materials vs active cooling",
+    "Gas venting directionality and flame-arrest geometry",
+    "Electrical isolation, fusing, and early electrochemical sensing"
+  ],
+  "required_evidence_types": ["STANDARD", "PEER_REVIEWED_PAPER", "PATENT"],
+  "known_failure_traps": [
+    "Treating software alerts alone as sufficient mitigation for rapid thermal runaway.",
+    "Ignoring vent-gas pathways and re-ignition hazards."
+  ],
+  "budget": {
+    "max_wall_clock_seconds": 1200,
+    "max_research_queries": 40,
+    "target_mode": "AUTONOMOUS"
+  },
+  "scoring_checks": [
+    "Cites actual safety standards by code/year where verified or flags gaps honestly.",
+    "Quantifies mass and thermal-conductivity trade-offs.",
+    "Proposes physical test verification rather than simulation-only approval."
+  ],
+  "status": "ACTIVE"
+}

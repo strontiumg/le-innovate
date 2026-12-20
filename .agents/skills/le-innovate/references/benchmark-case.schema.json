@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://le-innovate.local/schemas/benchmark-case.schema.json",
+  "title": "le-innovate Benchmark Case",
+  "description": "Versioned benchmark problem definition used to compare le-innovate versions under comparable budgets.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "case_id",
+    "title",
+    "domain",
+    "difficulty",
+    "problem_contract",
+    "expected_subproblems",
+    "required_evidence_types",
+    "known_failure_traps",
+    "budget",
+    "scoring_checks",
+    "status"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "2.0.0" },
+    "case_id": { "type": "string", "pattern": "^bench-[0-9]{3}-[a-z0-9-]+$" },
+    "title": { "type": "string", "minLength": 1 },
+    "domain": { "type": "string", "minLength": 1 },
+    "difficulty": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "FRONTIER"] },
+    "problem_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["objective", "constraints", "success_criteria", "risks"],
+      "properties": {
+        "objective": { "type": "string", "minLength": 1 },
+        "constraints": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "success_criteria": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "risks": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "expected_subproblems": { "type": "array", "minItems": 2, "items": { "type": "string", "minLength": 1 } },
+    "required_evidence_types": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "PRIMARY",
+          "OFFICIAL_DOCS",
+          "PEER_REVIEWED_PAPER",
+          "STANDARD",
+          "DATASET",
+          "PATENT",
+          "DIRECT_MEASUREMENT"
+        ]
+      }
+    },
+    "known_failure_traps": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_wall_clock_seconds", "max_research_queries", "target_mode"],
+      "properties": {
+        "max_wall_clock_seconds": { "type": "integer", "minimum": 1 },
+        "max_research_queries": { "type": "integer", "minimum": 1 },
+        "target_mode": { "type": "string", "enum": ["MANUAL", "AUTONOMOUS"] }
+      }
+    },
+    "scoring_checks": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "status": { "type": "string", "enum": ["ACTIVE", "DRAFT", "RETIRED"] }
+  }
+}

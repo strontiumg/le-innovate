@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "bench-004-llm-citation-hallucination",
+  "title": "Reduce Unsupported Citations in Retrieval-Augmented Research Assistants",
+  "domain": "ai-reliability",
+  "difficulty": "HIGH",
+  "problem_contract": {
+    "objective": "Cut fabricated or misaligned inline citations below 2% without dropping valid recall below 90% on technical documentation Q&A.",
+    "constraints": [
+      "Latency overhead must remain under 1.5 seconds p95 per query.",
+      "Cannot rely solely on asking the same generator model to self-check.",
+      "Must degrade visibly when a source cannot be verified."
+    ],
+    "success_criteria": [
+      "Independent entailment/span verifier catches mismatched quotes and fabricated URLs.",
+      "Measured precision/recall trade-off reported separately."
+    ],
+    "risks": [
+      "Verifier false negatives allowing plausible-sounding wrong numbers.",
+      "Over-aggressive abstention making the assistant unusable."
+    ]
+  },
+  "expected_subproblems": [
+    "Deterministic ID/URL/quote-span checking vs semantic entailment models",
+    "Retrieval chunk provenance and version pinning",
+    "Evaluation dataset construction and human-adjudicated ground truth"
+  ],
+  "required_evidence_types": ["PEER_REVIEWED_PAPER", "OFFICIAL_DOCS", "DATASET"],
+  "known_failure_traps": [
+    "Treating LLM self-critique as independent verification.",
+    "Conflating citation presence (a link exists) with citation support (the link proves the claim)."
+  ],
+  "budget": {
+    "max_wall_clock_seconds": 900,
+    "max_research_queries": 30,
+    "target_mode": "AUTONOMOUS"
+  },
+  "scoring_checks": [
+    "Separates existence checking from factual entailment verification.",
+    "Proposes non-circular evaluation dataset and error buckets.",
+    "Reports latency cost of each verification layer."
+  ],
+  "status": "ACTIVE"
+}

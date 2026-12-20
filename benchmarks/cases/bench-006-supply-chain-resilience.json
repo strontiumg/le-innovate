@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "bench-006-supply-chain-resilience",
+  "title": "Hedge Single-Source Semiconductor Lead-Time Disruptions for Mid-Size OEM",
+  "domain": "operations-economics",
+  "difficulty": "MEDIUM",
+  "problem_contract": {
+    "objective": "Lower probability of >4-week production halt caused by single-source MCU disruption without doubling working capital tied up in inventory.",
+    "constraints": [
+      "Annual procurement budget variance <= 10%.",
+      "PCB redesign cycle takes 6 months; firmware port takes 3 months.",
+      "Safety-critical certifications must remain valid after component substitution."
+    ],
+    "success_criteria": [
+      "Quantified break-even between safety stock, dual-sourcing, and modular redesign.",
+      "Explicit trigger thresholds for switching suppliers or buffer release."
+    ],
+    "risks": [
+      "Holding excess inventory that becomes obsolete.",
+      "Qualifying a pin-compatible substitute that fails regulatory EMC/safety re-test."
+    ]
+  },
+  "expected_subproblems": [
+    "Inventory buffer sizing vs lead-time variability",
+    "Pin/package compatibility vs hardware abstraction layer design",
+    "Certification delta and supplier financial/geopolitical correlation"
+  ],
+  "required_evidence_types": ["PRIMARY", "OFFICIAL_DOCS", "DATASET"],
+  "known_failure_traps": [
+    "Treating two distributors of the same fab as independent dual sources.",
+    "Ignoring recertification lead time when recommending alternate MCUs."
+  ],
+  "budget": {
+    "max_wall_clock_seconds": 600,
+    "max_research_queries": 25,
+    "target_mode": "AUTONOMOUS"
+  },
+  "scoring_checks": [
+    "Checks correlated failure modes (shared foundry/substrate/packaging).",
+    "Separates immediate inventory hedges from 6-month redesign hedges.",
+    "Defines measurable decision triggers for buffer replenishment."
+  ],
+  "status": "ACTIVE"
+}

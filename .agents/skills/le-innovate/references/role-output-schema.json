@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://le-innovate.local/schemas/role-output-schema.json",
+  "title": "le-innovate Role Output",
+  "description": "Structured per-role output schema for each of the 100 original analytical archetypes in le-innovate v2.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "timestamp",
+    "role_id",
+    "role_name",
+    "execution_method",
+    "applicability",
+    "applicability_rationale",
+    "relevant_problem_decomposition",
+    "hypotheses",
+    "research_questions",
+    "sources",
+    "documented_analytical_perspective",
+    "core_insight",
+    "epistemic_breakdown",
+    "proposed_solutions",
+    "benefits_and_tradeoffs",
+    "strongest_counterargument",
+    "failure_modes",
+    "falsification_test",
+    "validation_results",
+    "confidence",
+    "final_role_recommendation"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "2.0.0" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "timestamp": { "type": "string", "minLength": 10 },
+    "provenance_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "is_example": { "type": "boolean" },
+    "role_id": { "type": "string", "pattern": "^agent-(00[1-9]|0[1-9][0-9]|100)$" },
+    "role_name": { "type": "string", "minLength": 1 },
+    "execution_method": {
+      "type": "string",
+      "enum": [
+        "NATIVE_INDEPENDENT_SUBAGENT",
+        "EXTERNAL_MULTI_MODEL_WORKER",
+        "SIMULATED_SEQUENTIAL",
+        "PENDING_EXECUTION"
+      ]
+    },
+    "provider_metadata": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["provider", "model", "verified_identity"],
+      "properties": {
+        "provider": { "type": "string", "minLength": 1 },
+        "model": { "type": "string", "minLength": 1 },
+        "verified_identity": { "type": "boolean" }
+      }
+    },
+    "applicability": {
+      "type": "string",
+      "enum": ["HIGH", "MEDIUM", "LOW", "NOT_APPLICABLE"]
+    },
+    "applicability_rationale": { "type": "string", "minLength": 1 },
+    "relevant_problem_decomposition": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["statement", "falsifiable_prediction"],
+        "properties": {
+          "statement": { "type": "string", "minLength": 1 },
+          "falsifiable_prediction": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "research_questions": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "url_or_ref", "source_type", "date", "limitations"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "url_or_ref": { "type": "string", "minLength": 1 },
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "PRIMARY",
+              "OFFICIAL_DOCS",
+              "PEER_REVIEWED_PAPER",
+              "STANDARD",
+              "DATASET",
+              "PATENT",
+              "DIRECT_MEASUREMENT",
+              "SECONDARY",
+              "INTERNAL_CATALOG"
+            ]
+          },
+          "date": { "type": "string", "minLength": 4 },
+          "limitations": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "documented_analytical_perspective": { "type": "string", "minLength": 1 },
+    "core_insight": { "type": "string", "minLength": 1 },
+    "epistemic_breakdown": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["facts", "assumptions", "inferences"],
+      "properties": {
+        "facts": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "assumptions": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "inferences": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "estimates": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "speculation": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "proposed_solutions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "summary", "implementation_steps"],
+        "properties": {
+          "title": { "type": "string", "minLength": 1 },
+          "summary": { "type": "string", "minLength": 1 },
+          "implementation_steps": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "benefits_and_tradeoffs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["benefits", "tradeoffs"],
+      "properties": {
+        "benefits": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "tradeoffs": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "strongest_counterargument": { "type": "string", "minLength": 1 },
+    "failure_modes": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "falsification_test": { "type": "string", "minLength": 1 },
+    "validation_results": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "method", "summary"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["PASSED", "FAILED", "PARTIAL", "NOT_EXECUTED"]
+        },
+        "method": { "type": "string", "minLength": 1 },
+        "summary": { "type": "string", "minLength": 1 }
+      }
+    },
+    "confidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["score", "basis"],
+      "properties": {
+        "score": { "type": "number", "minimum": 0, "maximum": 1 },
+        "basis": { "type": "string", "minLength": 1 }
+      }
+    },
+    "final_role_recommendation": { "type": "string", "minLength": 1 }
+  }
+}

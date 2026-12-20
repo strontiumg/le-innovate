@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "bench-003-rural-water-purification",
+  "title": "Low-Maintenance Drinking Water Filtration for Off-Grid Communities",
+  "domain": "public-infrastructure",
+  "difficulty": "HIGH",
+  "problem_contract": {
+    "objective": "Design a reliable household-scale water treatment approach removing biological pathogens and high turbidity with zero grid electricity.",
+    "constraints": [
+      "Capital cost under $40 USD equivalent per household.",
+      "Consumables replaceable locally without cold-chain shipping.",
+      "Operable by non-specialists with clear failure indication."
+    ],
+    "success_criteria": [
+      "Documented log-reduction evidence against WHO/EPA reference targets.",
+      "Maintenance interval >= 30 days under representative turbidity."
+    ],
+    "risks": [
+      "Silent filter fouling causing breakthrough contamination.",
+      "Chemical disinfection byproducts or user abandonment due to taste/flow rate."
+    ]
+  },
+  "expected_subproblems": [
+    "Pre-filtration for high turbidity vs membrane/ceramic clogging",
+    "Pathogen inactivation efficacy vs residual protection during storage",
+    "Human factors, maintenance triggers, and local supply chains"
+  ],
+  "required_evidence_types": ["STANDARD", "PEER_REVIEWED_PAPER", "DATASET"],
+  "known_failure_traps": [
+    "Quoting lab distilled-water flow rates as field performance.",
+    "Omitting safe-storage recontamination after filtration."
+  ],
+  "budget": {
+    "max_wall_clock_seconds": 900,
+    "max_research_queries": 30,
+    "target_mode": "MANUAL"
+  },
+  "scoring_checks": [
+    "Addresses turbidity, pathogen log reduction, and safe storage separately.",
+    "Flags cost/supply-chain assumptions explicitly.",
+    "Includes a field falsification test comparing lab vs turbid water."
+  ],
+  "status": "ACTIVE"
+}

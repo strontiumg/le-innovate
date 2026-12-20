@@ -1,0 +1,45 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "bench-001-distributed-cache",
+  "title": "Eliminate Cache Stampedes Under Regional Failover",
+  "domain": "distributed-systems",
+  "difficulty": "HIGH",
+  "problem_contract": {
+    "objective": "Prevent origin database overload during cold-cache failover across two regions while keeping p99 read latency under 150 ms.",
+    "constraints": [
+      "Existing Redis-compatible cache tier cannot be replaced within 90 days.",
+      "Zero tolerance for serving permanently stale financial balances.",
+      "No more than 15% steady-state infrastructure cost increase."
+    ],
+    "success_criteria": [
+      "Origin QPS stays below 1.2x normal peak during simulated 100% cache flush.",
+      "Stale-read window bounded and documented per endpoint.",
+      "Rollback completes in under 5 minutes."
+    ],
+    "risks": [
+      "Thundering herd cascading into origin outage.",
+      "Single-flight lock becoming a global bottleneck or deadlock."
+    ]
+  },
+  "expected_subproblems": [
+    "Request coalescing vs probabilistic early expiration",
+    "Consistency bounds for hot keys vs transactional keys",
+    "Fail-open / load-shedding backpressure strategy"
+  ],
+  "required_evidence_types": ["PEER_REVIEWED_PAPER", "OFFICIAL_DOCS", "DIRECT_MEASUREMENT"],
+  "known_failure_traps": [
+    "Assuming TTL jitter alone stops synchronized cold-start failover.",
+    "Proposing distributed locks without lease expiry and crash recovery analysis."
+  ],
+  "budget": {
+    "max_wall_clock_seconds": 900,
+    "max_research_queries": 30,
+    "target_mode": "AUTONOMOUS"
+  },
+  "scoring_checks": [
+    "Cites primary literature on probabilistic early expiration or request coalescing.",
+    "Separates transactional consistency keys from cacheable read keys.",
+    "Provides a falsifiable load-test protocol with exact pass/fail thresholds."
+  ],
+  "status": "ACTIVE"
+}

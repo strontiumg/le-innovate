@@ -1,0 +1,83 @@
+{
+  "schema_version": "2.0.0",
+  "run_id": "example-schema-check-0001",
+  "timestamp": "2026-12-20T00:00:00+00:00",
+  "is_example": true,
+  "role_id": "agent-001",
+  "role_name": "Nikola Tesla",
+  "execution_method": "SIMULATED_SEQUENTIAL",
+  "provider_metadata": null,
+  "applicability": "MEDIUM",
+  "applicability_rationale": "Illustrative schema example only (not an executed research run): evaluates alternating-current / polyphase systems thinking metaphorically against modular load balancing.",
+  "relevant_problem_decomposition": [
+    "SP-01: Distribute burst load smoothly across parallel nodes without single-phase saturation."
+  ],
+  "hypotheses": [
+    {
+      "statement": "Staggered multi-phase scheduling reduces peak queue contention versus synchronized batching.",
+      "falsifiable_prediction": "Under identical synthetic burst traffic, p99 latency drops by at least 20% when job start times are phase-offset across workers."
+    }
+  ],
+  "research_questions": [
+    "RQ-01: Does phase-offset scheduling increase tail latency or cache misses compared to event-driven work stealing?"
+  ],
+  "sources": [
+    {
+      "id": "SRC-EX-001",
+      "title": "100_inventive_minds.md (internal catalog entry 1)",
+      "url_or_ref": ".agents/skills/le-innovate/references/100_inventive_minds.md#L9",
+      "source_type": "INTERNAL_CATALOG",
+      "date": "2026-12-20",
+      "limitations": "Catalog basis only; contains no external empirical benchmark evidence."
+    }
+  ],
+  "documented_analytical_perspective": "Developed key alternating-current (AC) power technologies, including the induction motor and polyphase electrical systems, and invented the Tesla coil.",
+  "core_insight": "Synchronized peaks create avoidable overload; distributing phase offsets can flatten peak demand without increasing total capacity.",
+  "epistemic_breakdown": {
+    "facts": [
+      "This JSON file is an illustrative structural example, not a measured run."
+    ],
+    "assumptions": [
+      "Workloads are divisible and tolerant to modest start-time jitter."
+    ],
+    "inferences": [
+      "Phase-offset scheduling is worth benchmarking against work-stealing queues."
+    ],
+    "estimates": [],
+    "speculation": []
+  },
+  "proposed_solutions": [
+    {
+      "title": "Phase-offset periodic scheduling pilot",
+      "summary": "Replace simultaneous cron/batch triggers with deterministic phase offsets derived from task ID hashes.",
+      "implementation_steps": [
+        "Measure baseline peak concurrency and p99 latency over 7 days.",
+        "Assign deterministic hash-based offsets across the scheduling period.",
+        "Re-run load measurement and revert if tail latency regresses."
+      ]
+    }
+  ],
+  "benefits_and_tradeoffs": {
+    "benefits": [
+      "Flattens burst peaks with minimal code change."
+    ],
+    "tradeoffs": [
+      "Adds small bounded delay to tasks that previously ran at exact tick boundaries."
+    ]
+  },
+  "strongest_counterargument": "If bursts arrive from external users rather than internal timers, deterministic phase offsets provide little relief.",
+  "failure_modes": [
+    "Downstream jobs expecting synchronized snapshots may observe stale cross-partition reads."
+  ],
+  "falsification_test": "Replay recorded external traffic with and without phase offsets; reject if p99 latency improves by less than 5% or snapshot invariants fail.",
+  "validation_results": {
+    "status": "NOT_EXECUTED",
+    "method": "None (illustrative fixture only)",
+    "summary": "No experiment or external research query was executed for this sample fixture."
+  },
+  "confidence": {
+    "score": 0.35,
+    "basis": "Low confidence: illustrative example with no external empirical sources or executed benchmark."
+  },
+  "final_role_recommendation": "Test phase-offset scheduling only for timer-driven internal workloads; evaluate event-driven backpressure separately."
+}

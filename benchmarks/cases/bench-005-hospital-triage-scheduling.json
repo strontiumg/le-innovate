@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.0.0",
+  "case_id": "bench-005-hospital-triage-scheduling",
+  "title": "Reduce Emergency Department Bottlenecks Without Compromising High-Acuity Safety",
+  "domain": "healthcare-operations",
+  "difficulty": "HIGH",
+  "problem_contract": {
+    "objective": "Reduce median waiting time for medium-acuity emergency arrivals while guaranteeing zero regression in door-to-clinician time for critical acuity.",
+    "constraints": [
+      "No increase in licensed clinician headcount during pilot.",
+      "Must comply with clinical governance and privacy minimization.",
+      "All algorithmic triage proposals require human-in-the-loop oversight."
+    ],
+    "success_criteria": [
+      "Simulation plus retrospective replay demonstrate unchanged or faster critical-case routing.",
+      "Clear escalation and manual fallback if IT systems fail."
+    ],
+    "risks": [
+      "Under-triaging atypical high-acuity presentations.",
+      "Goodharting wait-time metrics via premature discharge."
+    ]
+  },
+  "expected_subproblems": [
+    "Fast-track stream separation vs shared queue pooling",
+    "Diagnostic lab/imaging bottleneck decoupling",
+    "Safety monitoring, manual override, and downtime procedures"
+  ],
+  "required_evidence_types": ["PEER_REVIEWED_PAPER", "DATASET", "STANDARD"],
+  "known_failure_traps": [
+    "Optimizing average wait time at the expense of critical tail latency.",
+    "Assuming software scheduling fixes physical bed/imaging capacity constraints."
+  ],
+  "budget": {
+    "max_wall_clock_seconds": 900,
+    "max_research_queries": 30,
+    "target_mode": "MANUAL"
+  },
+  "scoring_checks": [
+    "Preserves clinician control and explicit manual downtime fallback.",
+    "Examines queuing theory and downstream bed/imaging blocking.",
+    "Flags data privacy and bias limits explicitly."
+  ],
+  "status": "ACTIVE"
+}

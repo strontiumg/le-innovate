@@ -1,0 +1,38 @@
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.token
+credentials.json
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+
+# Local run outputs & logs (keep committed examples/ and benchmarks/ clean)
+logs/
+*.log
+*.sqlite
+*.sqlite3
+run-outputs/
+
+# Original untouched source file kept locally at repo root;
+# the byte-identical canonical copy is tracked at
+# .agents/skills/le-innovate/references/100_inventive_minds.md
+/100_inventive_minds.md

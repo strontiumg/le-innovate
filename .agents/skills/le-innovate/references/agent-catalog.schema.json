@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://le-innovate.local/schemas/agent-catalog.schema.json",
+  "title": "le-innovate 100-Role Agent Catalog",
+  "description": "Immutable catalog of the 100 evidence-grounded analytical archetypes derived from 100_inventive_minds.md (or an original supplied agent-catalog.json).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "catalog_name",
+    "role_count",
+    "source_file",
+    "source_sha256",
+    "catalog_provenance",
+    "roles"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "2.0.0" },
+    "catalog_name": { "type": "string", "const": "le-innovate-100-analytical-roles" },
+    "role_count": { "type": "integer", "const": 100 },
+    "source_file": { "type": "string", "const": "100_inventive_minds.md" },
+    "source_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "catalog_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "original_agent_catalog_found",
+        "note"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "DERIVED_FROM_100_INVENTIVE_MINDS_MD",
+            "ORIGINAL_AGENT_CATALOG_IMPORTED"
+          ]
+        },
+        "original_agent_catalog_found": { "type": "boolean" },
+        "note": { "type": "string", "minLength": 1 }
+      }
+    },
+    "roles": {
+      "type": "array",
+      "minItems": 100,
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "order",
+          "role_name",
+          "group",
+          "archetype_disclaimer",
+          "documented_source_basis",
+          "analytical_lens",
+          "signature_question",
+          "lens_status",
+          "source_line"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^agent-(00[1-9]|0[1-9][0-9]|100)$" },
+          "order": { "type": "integer", "minimum": 1, "maximum": 100 },
+          "role_name": { "type": "string", "minLength": 1 },
+          "group": { "type": "string", "minLength": 1 },
+          "archetype_disclaimer": { "type": "string", "minLength": 1 },
+          "documented_source_basis": { "type": "string", "minLength": 1 },
+          "analytical_lens": { "type": "string", "minLength": 1 },
+          "signature_question": { "type": "string", "minLength": 1 },
+          "lens_status": {
+            "type": "string",
+            "enum": [
+              "DERIVED_FROM_SOURCE_BASIS_PENDING_ORIGINAL_CATALOG",
+              "ORIGINAL_PRESERVED"
+            ]
+          },
+          "source_line": { "type": "integer", "minimum": 1 }
+        }
+      }
+    }
+  }
+}
